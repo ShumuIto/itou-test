@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FS021_01Ds" targetNamespace="http://tempuri.org/FS021_01Ds.xsd" xmlns:mstns="http://tempuri.org/FS021_01Ds.xsd" xmlns="http://tempuri.org/FS021_01Ds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FS021_01Ds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="FS021_01Ds" msprop:Generator_UserDSName="FS021_01Ds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="FS021_01Dt" msprop:Generator_TableClassName="FS021_01DtDataTable" msprop:Generator_TableVarName="tableFS021_01Dt" msprop:Generator_RowChangedName="FS021_01DtRowChanged" msprop:Generator_TablePropName="FS021_01Dt" msprop:Generator_RowDeletingName="FS021_01DtRowDeleting" msprop:Generator_RowChangingName="FS021_01DtRowChanging" msprop:Generator_RowEvHandlerName="FS021_01DtRowChangeEventHandler" msprop:Generator_RowDeletedName="FS021_01DtRowDeleted" msprop:Generator_RowClassName="FS021_01DtRow" msprop:Generator_UserTableName="FS021_01Dt" msprop:Generator_RowEvArgName="FS021_01DtRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="sales_order_no" msprop:Generator_ColumnVarNameInTable="columnsales_order_no" msprop:Generator_ColumnPropNameInRow="sales_order_no" msprop:Generator_ColumnPropNameInTable="sales_order_noColumn" msprop:Generator_UserColumnName="sales_order_no" type="xs:string" minOccurs="0" />
+              <xs:element name="sf_order_no" msprop:Generator_ColumnVarNameInTable="columnsf_order_no" msprop:Generator_ColumnPropNameInRow="sf_order_no" msprop:Generator_ColumnPropNameInTable="sf_order_noColumn" msprop:Generator_UserColumnName="sf_order_no" type="xs:string" minOccurs="0" />
+              <xs:element name="tenpo_name" msprop:Generator_ColumnVarNameInTable="columntenpo_name" msprop:Generator_ColumnPropNameInRow="tenpo_name" msprop:Generator_ColumnPropNameInTable="tenpo_nameColumn" msprop:Generator_UserColumnName="tenpo_name" type="xs:string" minOccurs="0" />
+              <xs:element name="order_subject" msprop:Generator_ColumnVarNameInTable="columnorder_subject" msprop:Generator_ColumnPropNameInRow="order_subject" msprop:Generator_ColumnPropNameInTable="order_subjectColumn" msprop:Generator_UserColumnName="order_subject" type="xs:string" minOccurs="0" />
+              <xs:element name="shukka_date" msprop:Generator_ColumnVarNameInTable="columnshukka_date" msprop:Generator_ColumnPropNameInRow="shukka_date" msprop:Generator_ColumnPropNameInTable="shukka_dateColumn" msprop:Generator_UserColumnName="shukka_date" type="xs:string" minOccurs="0" />
+              <xs:element name="cargo_no" msprop:Generator_ColumnVarNameInTable="columncargo_no" msprop:Generator_ColumnPropNameInRow="cargo_no" msprop:Generator_ColumnPropNameInTable="cargo_noColumn" msprop:Generator_UserColumnName="cargo_no" type="xs:string" minOccurs="0" />
+              <xs:element name="location_no" msprop:Generator_ColumnVarNameInTable="columnlocation_no" msprop:Generator_ColumnPropNameInRow="location_no" msprop:Generator_ColumnPropNameInTable="location_noColumn" msprop:Generator_UserColumnName="location_no" type="xs:string" minOccurs="0" />
+              <xs:element name="order_status" msprop:Generator_ColumnVarNameInTable="columnorder_status" msprop:Generator_ColumnPropNameInRow="order_status" msprop:Generator_ColumnPropNameInTable="order_statusColumn" msprop:Generator_UserColumnName="order_status" type="xs:string" minOccurs="0" />
+              <xs:element name="order_date" msprop:Generator_ColumnVarNameInTable="columnorder_date" msprop:Generator_ColumnPropNameInRow="order_date" msprop:Generator_ColumnPropNameInTable="order_dateColumn" msprop:Generator_UserColumnName="order_date" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_order_no" msprop:Generator_ColumnVarNameInTable="columnoya_order_no" msprop:Generator_ColumnPropNameInRow="oya_order_no" msprop:Generator_ColumnPropNameInTable="oya_order_noColumn" msprop:Generator_UserColumnName="oya_order_no" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_item_code" msprop:Generator_ColumnVarNameInTable="columnoya_item_code" msprop:Generator_ColumnPropNameInRow="oya_item_code" msprop:Generator_ColumnPropNameInTable="oya_item_codeColumn" msprop:Generator_UserColumnName="oya_item_code" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_item_no" msprop:Generator_ColumnVarNameInTable="columnoya_item_no" msprop:Generator_ColumnPropNameInRow="oya_item_no" msprop:Generator_ColumnPropNameInTable="oya_item_noColumn" msprop:Generator_UserColumnName="oya_item_no" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_item_name" msprop:Generator_ColumnVarNameInTable="columnoya_item_name" msprop:Generator_ColumnPropNameInRow="oya_item_name" msprop:Generator_ColumnPropNameInTable="oya_item_nameColumn" msprop:Generator_UserColumnName="oya_item_name" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_drawing_no" msprop:Generator_ColumnVarNameInTable="columnoya_drawing_no" msprop:Generator_ColumnPropNameInRow="oya_drawing_no" msprop:Generator_ColumnPropNameInTable="oya_drawing_noColumn" msprop:Generator_UserColumnName="oya_drawing_no" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_bumon_code" msprop:Generator_ColumnVarNameInTable="columnoya_bumon_code" msprop:Generator_ColumnPropNameInRow="oya_bumon_code" msprop:Generator_ColumnPropNameInTable="oya_bumon_codeColumn" msprop:Generator_UserColumnName="oya_bumon_code" type="xs:string" minOccurs="0" />
+              <xs:element name="oya_order_memo_1" msprop:Generator_ColumnVarNameInTable="columnoya_order_memo_1" msprop:Generator_ColumnPropNameInRow="oya_order_memo_1" msprop:Generator_ColumnPropNameInTable="oya_order_memo_1Column" msprop:Generator_UserColumnName="oya_order_memo_1" type="xs:string" minOccurs="0" />
+              <xs:element name="ko_order_no" msprop:Generator_ColumnVarNameInTable="columnko_order_no" msprop:Generator_ColumnPropNameInRow="ko_order_no" msprop:Generator_ColumnPropNameInTable="ko_order_noColumn" msprop:Generator_UserColumnName="ko_order_no" type="xs:string" minOccurs="0" />
+              <xs:element name="ko_item_no" msprop:Generator_ColumnVarNameInTable="columnko_item_no" msprop:Generator_ColumnPropNameInRow="ko_item_no" msprop:Generator_ColumnPropNameInTable="ko_item_noColumn" msprop:Generator_UserColumnName="ko_item_no" type="xs:string" minOccurs="0" />
+              <xs:element name="ko_item_name" msprop:Generator_ColumnVarNameInTable="columnko_item_name" msprop:Generator_ColumnPropNameInRow="ko_item_name" msprop:Generator_ColumnPropNameInTable="ko_item_nameColumn" msprop:Generator_UserColumnName="ko_item_name" type="xs:string" minOccurs="0" />
+              <xs:element name="ko_drawing_no" msprop:Generator_ColumnVarNameInTable="columnko_drawing_no" msprop:Generator_ColumnPropNameInRow="ko_drawing_no" msprop:Generator_ColumnPropNameInTable="ko_drawing_noColumn" msprop:Generator_UserColumnName="ko_drawing_no" type="xs:string" minOccurs="0" />
+              <xs:element name="ko_bumon_code" msprop:Generator_ColumnVarNameInTable="columnko_bumon_code" msprop:Generator_ColumnPropNameInRow="ko_bumon_code" msprop:Generator_ColumnPropNameInTable="ko_bumon_codeColumn" msprop:Generator_UserColumnName="ko_bumon_code" type="xs:string" minOccurs="0" />
+              <xs:element name="input_status" msprop:Generator_ColumnVarNameInTable="columninput_status" msprop:Generator_ColumnPropNameInRow="input_status" msprop:Generator_ColumnPropNameInTable="input_statusColumn" msprop:Generator_UserColumnName="input_status" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="InputStatusComboBox" msprop:Generator_TableClassName="InputStatusComboBoxDataTable" msprop:Generator_TableVarName="tableInputStatusComboBox" msprop:Generator_TablePropName="InputStatusComboBox" msprop:Generator_RowDeletingName="InputStatusComboBoxRowDeleting" msprop:Generator_RowChangingName="InputStatusComboBoxRowChanging" msprop:Generator_RowEvHandlerName="InputStatusComboBoxRowChangeEventHandler" msprop:Generator_RowDeletedName="InputStatusComboBoxRowDeleted" msprop:Generator_UserTableName="InputStatusComboBox" msprop:Generator_RowChangedName="InputStatusComboBoxRowChanged" msprop:Generator_RowEvArgName="InputStatusComboBoxRowChangeEvent" msprop:Generator_RowClassName="InputStatusComboBoxRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID" msprop:Generator_ColumnVarNameInTable="columnID" msprop:Generator_ColumnPropNameInRow="ID" msprop:Generator_ColumnPropNameInTable="IDColumn" msprop:Generator_UserColumnName="ID" type="xs:string" minOccurs="0" />
+              <xs:element name="Value" msprop:Generator_ColumnVarNameInTable="columnValue" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_ColumnPropNameInTable="ValueColumn" msprop:Generator_UserColumnName="Value" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

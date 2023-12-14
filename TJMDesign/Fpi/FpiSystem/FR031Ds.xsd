@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FR031" targetNamespace="http://tempuri.org/FR031.xsd" xmlns:mstns="http://tempuri.org/FR031.xsd" xmlns="http://tempuri.org/FR031.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FR031" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="FR031" msprop:Generator_UserDSName="FR031">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="FR031Dt" msprop:Generator_TableClassName="FR031DtDataTable" msprop:Generator_TableVarName="tableFR031Dt" msprop:Generator_TablePropName="FR031Dt" msprop:Generator_RowDeletingName="FR031DtRowDeleting" msprop:Generator_RowChangingName="FR031DtRowChanging" msprop:Generator_RowEvHandlerName="FR031DtRowChangeEventHandler" msprop:Generator_RowDeletedName="FR031DtRowDeleted" msprop:Generator_UserTableName="FR031Dt" msprop:Generator_RowChangedName="FR031DtRowChanged" msprop:Generator_RowEvArgName="FR031DtRowChangeEvent" msprop:Generator_RowClassName="FR031DtRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nounyu_date" msprop:Generator_ColumnVarNameInTable="columnnounyu_date" msprop:Generator_ColumnPropNameInRow="nounyu_date" msprop:Generator_ColumnPropNameInTable="nounyu_dateColumn" msprop:Generator_UserColumnName="nounyu_date" type="xs:string" minOccurs="0" />
+              <xs:element name="nounyu_cycle" msprop:Generator_ColumnVarNameInTable="columnnounyu_cycle" msprop:Generator_ColumnPropNameInRow="nounyu_cycle" msprop:Generator_ColumnPropNameInTable="nounyu_cycleColumn" msprop:Generator_UserColumnName="nounyu_cycle" type="xs:string" minOccurs="0" />
+              <xs:element name="item_no" msprop:Generator_ColumnVarNameInTable="columnitem_no" msprop:Generator_ColumnPropNameInRow="item_no" msprop:Generator_ColumnPropNameInTable="item_noColumn" msprop:Generator_UserColumnName="item_no" type="xs:string" minOccurs="0" />
+              <xs:element name="item_name" msprop:Generator_ColumnVarNameInTable="columnitem_name" msprop:Generator_ColumnPropNameInRow="item_name" msprop:Generator_ColumnPropNameInTable="item_nameColumn" msprop:Generator_UserColumnName="item_name" type="xs:string" minOccurs="0" />
+              <xs:element name="zumen_no" msprop:Generator_ColumnVarNameInTable="columnzumen_no" msprop:Generator_ColumnPropNameInRow="zumen_no" msprop:Generator_ColumnPropNameInTable="zumen_noColumn" msprop:Generator_UserColumnName="zumen_no" type="xs:string" minOccurs="0" />
+              <xs:element name="maisu" msprop:Generator_ColumnVarNameInTable="columnmaisu" msprop:Generator_ColumnPropNameInRow="maisu" msprop:Generator_ColumnPropNameInTable="maisuColumn" msprop:Generator_UserColumnName="maisu" type="xs:string" minOccurs="0" />
+              <xs:element name="qty" msprop:Generator_ColumnVarNameInTable="columnqty" msprop:Generator_ColumnPropNameInRow="qty" msprop:Generator_ColumnPropNameInTable="qtyColumn" msprop:Generator_UserColumnName="qty" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
