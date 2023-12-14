@@ -1,0 +1,66 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="Subject" Type="System.String" Scope="User">
+      <Value Profile="(Default)">エラー報告メール</Value>
+    </Setting>
+    <Setting Name="From_Address" Type="System.String" Scope="User">
+      <Value Profile="(Default)">fsqladmin@tjmdesign.com</Value>
+    </Setting>
+    <Setting Name="From_Name" Type="System.String" Scope="User">
+      <Value Profile="(Default)">FPIシステム</Value>
+    </Setting>
+    <Setting Name="To_Address" Type="System.String" Scope="User">
+      <Value Profile="(Default)">norotas@tjmdesign.com</Value>
+    </Setting>
+    <Setting Name="To_Name" Type="System.String" Scope="User">
+      <Value Profile="(Default)">FPI担当者</Value>
+    </Setting>
+    <Setting Name="SmtpServer" Type="System.String" Scope="User">
+      <Value Profile="(Default)">mail.tjmdesign.com</Value>
+    </Setting>
+    <Setting Name="Port" Type="System.String" Scope="User">
+      <Value Profile="(Default)">25</Value>
+    </Setting>
+    <Setting Name="Auth_Username" Type="System.String" Scope="User">
+      <Value Profile="(Default)">fsqladmin</Value>
+    </Setting>
+    <Setting Name="Auth_Password" Type="System.String" Scope="User">
+      <Value Profile="(Default)">tjmfuji</Value>
+    </Setting>
+    <Setting Name="To_Address2" Type="System.String" Scope="User">
+      <Value Profile="(Default)">tamurak@tjmdesign.com</Value>
+    </Setting>
+    <Setting Name="To_Address3" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="To_Address4" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="To_Address5" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="To_Address6" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address2" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address3" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address4" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address5" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="Cc_Address6" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+  </Settings>
+</SettingsFile>

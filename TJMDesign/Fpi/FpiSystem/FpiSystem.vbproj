@@ -1,0 +1,2466 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{DCE0497F-B940-47F6-8EB9-64F9BE3E2CE8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <StartupObject>
+    </StartupObject>
+    <RootNamespace>TJMDesign.Fpi.FpiSystem</RootNamespace>
+    <AssemblyName>FpiSystem</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>none</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <Optimize>true</Optimize>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <PlatformTarget>x64</PlatformTarget>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="FlashControlV71, Version=1.0.3187.32366, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework, Version=1.4.0.0, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroModernUI.1.4.0.0\lib\net\MetroFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework.Design, Version=1.4.0.0, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroModernUI.1.4.0.0\lib\net\MetroFramework.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework.Fonts, Version=1.4.0.0, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroModernUI.1.4.0.0\lib\net\MetroFramework.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FL015.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL015.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL015Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL015Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR030.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR030.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR030Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR030Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR030Ds.vb">
+      <DependentUpon>FR030Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS015_01sql.vb" />
+    <Compile Include="FR031.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR031.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR031Ds.Designer.vb">
+      <DependentUpon>FR031Ds.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="FR031Ds.vb">
+      <DependentUpon>FR031Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR032.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR032.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR032Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR032Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS017_01Logic.vb" />
+    <Compile Include="FS017_01Sql.vb" />
+    <Compile Include="FS031_02Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS031_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_02Form.Designer.vb">
+      <DependentUpon>FS031_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS031_02InputQty.Designer.vb">
+      <DependentUpon>FS031_02InputQty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_02InputQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS031_02Logic.vb" />
+    <Compile Include="FS031_02Sql.vb" />
+    <Compile Include="FS031_03Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS031_03Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_03Form.Designer.vb">
+      <DependentUpon>FS031_03Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_03Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS031_03Logic.vb" />
+    <Compile Include="FS031_03Sql.vb" />
+    <Compile Include="FS031_04Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS031_04Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_04Form.Designer.vb">
+      <DependentUpon>FS031_04Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_04Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS031_04InputQty.Designer.vb">
+      <DependentUpon>FS031_04InputQty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS031_04InputQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS031_04Logic.vb" />
+    <Compile Include="FS031_04Sql.vb" />
+    <Compile Include="FS032_01Sql.vb" />
+    <Compile Include="FS032_01Logic.vb" />
+    <Compile Include="FC999_99Form.Designer.vb">
+      <DependentUpon>FC999_99Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FC999_99Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FL001Ds.vb">
+      <DependentUpon>FL001Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL002.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL002Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL002Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL003.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL003.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL003Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL003Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL004.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL004Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL004Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL005.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL005.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL005Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL005Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL005Ds.vb">
+      <DependentUpon>FL005Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL006.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL006.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL006Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL006Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL006Ds.vb">
+      <DependentUpon>FL006Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL007_BK.vb">
+      <DependentUpon>FL007_BK.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FL007.vb">
+      <DependentUpon>FL007.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FL007Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL007Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL007sub.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL007sub.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL008.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL008.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL008Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL008Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL009.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL009.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL009Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL009Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL010.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL010.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL010Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL010Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL011.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL011.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL011Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL011Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL012.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL012.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL012Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL012Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL013.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL013.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL013Ds.Designer.vb">
+      <DependentUpon>FL013Ds.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FL013Ds.vb">
+      <DependentUpon>FL013Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL014.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL014.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FL014Ds.Designer.vb">
+      <DependentUpon>FL014Ds.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FL014Ds.vb">
+      <DependentUpon>FL014Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR001.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR001Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR001Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR001Ds.vb">
+      <DependentUpon>FR001Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR003.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR003.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR003Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR003Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR003Ds.vb">
+      <DependentUpon>FR003Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR004.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR004Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR004Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR004Ds.vb">
+      <DependentUpon>FR004Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR005.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR005.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR005Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR005Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR006.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR006.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR006Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR006Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR007Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR007Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR007.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR007.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR008.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR008.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR008Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR008Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR009Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR009Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL001Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL001Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FL001.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FL001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR009.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR009.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR009Ds.vb">
+      <DependentUpon>FR009Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR010.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR010.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR010Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR010Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR010Ds.vb">
+      <DependentUpon>FR010Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR011.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR011.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR011Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR011Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR011Ds.vb">
+      <DependentUpon>FR011Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR012.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR012.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR012Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR012Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR013.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR013.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR013Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR013Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR014.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR014.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR014Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR014Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR014Ds.vb">
+      <DependentUpon>FR014Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR015.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR015.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR015Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR015Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR016.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR016.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR016Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR016Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR017.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR017.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR017Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR017Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR018.vb">
+      <DependentUpon>FR018.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FR018Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR018Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR019.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR019.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR019Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR019Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR020.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR020.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR020Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR020Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR020sub.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR020sub.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR020subDs.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR020subDs.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR021.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR021.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR021Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR021Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR022.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR022.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR022Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR022Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR023.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR023.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR023Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR023Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR024.vb">
+      <DependentUpon>FR024.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FR024Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR024Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR024_4gyou.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR024_4gyou.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR024_tate.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR024_tate.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR025.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR025.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR025Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR025Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR026.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR026.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR026Ds1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR026Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR027.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR027.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR027Ds.Designer.vb">
+      <DependentUpon>FR027Ds.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FR027Ds.vb">
+      <DependentUpon>FR027Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR028.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR028.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FR028Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FR028Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FR028Ds.vb">
+      <DependentUpon>FR028Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS001_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS001_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS001_01Ds.vb">
+      <DependentUpon>FS001_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS001_01Form.Designer.vb">
+      <DependentUpon>FS001_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS001_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS001_01Logic.vb" />
+    <Compile Include="FS001_01Sql.vb" />
+    <Compile Include="FS002_01Sql.vb" />
+    <Compile Include="FS002_02Ds.vb">
+      <DependentUpon>FS002_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_02Sql.vb" />
+    <Compile Include="FS002_03Sql.vb" />
+    <Compile Include="FS005_01Ds.vb">
+      <DependentUpon>FS005_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS007_01Sql.vb" />
+    <Compile Include="FS009_01Sql.vb" />
+    <Compile Include="FS011_01Sql.vb" />
+    <Compile Include="FS012_01Sql.vb" />
+    <Compile Include="FS014_01Sql.vb" />
+    <Compile Include="FS014_02Sql.vb" />
+    <Compile Include="FS014_03Ds.Designer.vb">
+      <DependentUpon>FS014_03Ds.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FS014_03Ds.vb">
+      <DependentUpon>FS014_03Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_03Form.Designer.vb">
+      <DependentUpon>FS014_03Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_03Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS014_03Logic.vb" />
+    <Compile Include="FS014_02Ds.Designer.vb">
+      <DependentUpon>FS014_02Ds.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FS014_02Ds.vb">
+      <DependentUpon>FS014_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_02Form.Designer.vb">
+      <DependentUpon>FS014_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS014_02Logic.vb" />
+    <Compile Include="FS014_01Ds.Designer.vb">
+      <DependentUpon>FS014_01Ds.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FS014_01Ds.vb">
+      <DependentUpon>FS014_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS002_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_01Ds.vb">
+      <DependentUpon>FS002_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_01Form.Designer.vb">
+      <DependentUpon>FS014_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS014_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS014_01Logic.vb" />
+    <Compile Include="FS002_01Form.Designer.vb">
+      <DependentUpon>FS002_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS002_01Logic.vb" />
+    <Compile Include="FS002_01TantoshaForm.Designer.vb">
+      <DependentUpon>FS002_01TantoshaForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_01TantoshaForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS002_02Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS002_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_02Form.Designer.vb">
+      <DependentUpon>FS002_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS002_03Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS002_03Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_03Ds.vb">
+      <DependentUpon>FS002_03Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_03Form.Designer.vb">
+      <DependentUpon>FS002_03Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS002_03Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS002_03Logic.vb" />
+    <Compile Include="FS002_02Logic.vb" />
+    <Compile Include="FS005_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS005_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS005_01Form.Designer.vb">
+      <DependentUpon>FS005_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS005_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS005_01Logic.vb" />
+    <Compile Include="FS007_01Form.Designer.vb">
+      <DependentUpon>FS007_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS007_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS007_01Logic.vb" />
+    <Compile Include="FS009_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS009_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS009_01Ds.vb">
+      <DependentUpon>FS009_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS009_01Form.designer.vb">
+      <DependentUpon>FS009_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS009_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS009_01Logic.vb" />
+    <Compile Include="FS011_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS011_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS011_01Form.Designer.vb">
+      <DependentUpon>FS011_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS011_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS011_01Logic.vb" />
+    <Compile Include="FS012_01Form.Designer.vb">
+      <DependentUpon>FS012_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS012_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS012_01Logic.vb" />
+    <Compile Include="FS013_01Logic.vb" />
+    <Compile Include="FS014_03Sql.vb" />
+    <Compile Include="FS015_01Form.Designer.vb">
+      <DependentUpon>FS015_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS015_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS015_01Logic.vb" />
+    <Compile Include="FS016_01Form.Designer.vb">
+      <DependentUpon>FS016_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS016_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS016_01Logic.vb" />
+    <Compile Include="FS016_01Sql.vb" />
+    <Compile Include="FS017_01Form.Designer.vb">
+      <DependentUpon>FS017_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS017_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS018_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS018_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS018_01Ds.vb">
+      <DependentUpon>FS018_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS018_01Form.Designer.vb">
+      <DependentUpon>FS018_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS018_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS018_01Logic.vb" />
+    <Compile Include="FS018_01Sql.vb" />
+    <Compile Include="FS020_01Form.Designer.vb">
+      <DependentUpon>FS020_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS020_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS020_01Logic.vb" />
+    <Compile Include="FS020_01Sql.vb" />
+    <Compile Include="FS021_01Ds.Designer.vb">
+      <DependentUpon>FS021_01Ds.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_01Ds.vb">
+      <DependentUpon>FS021_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_01Form.Designer.vb">
+      <DependentUpon>FS021_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS021_01Logic.vb" />
+    <Compile Include="FS021_01Sql.vb" />
+    <Compile Include="FS021_02Ds.Designer.vb">
+      <DependentUpon>FS021_02Ds.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FS021_02Ds.vb">
+      <DependentUpon>FS021_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_02Form.Designer.vb">
+      <DependentUpon>FS021_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS021_02Logic.vb" />
+    <Compile Include="FS021_02Sql.vb" />
+    <Compile Include="FS021_03Ds.Designer.vb">
+      <DependentUpon>FS021_03Ds.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FS021_03Ds.vb">
+      <DependentUpon>FS021_03Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_03Form.Designer.vb">
+      <DependentUpon>FS021_03Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS021_03Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS021_03Logic.vb" />
+    <Compile Include="FS021_03Sql.vb" />
+    <Compile Include="FS024_01Form.Designer.vb">
+      <DependentUpon>FS024_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS024_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS024_01Logic.vb" />
+    <Compile Include="FS024_01Sql.vb" />
+    <Compile Include="FS026_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS026_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS026_01Form.Designer.vb">
+      <DependentUpon>FS026_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS026_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS026_01Logic.vb" />
+    <Compile Include="FS026_01Sql.vb" />
+    <Compile Include="FS026_02Ds.Designer.vb">
+      <DependentUpon>FS026_02Ds.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS026_02Ds.vb">
+      <DependentUpon>FS026_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS026_02Form.designer.vb">
+      <DependentUpon>FS026_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS026_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS026_02Logic.vb" />
+    <Compile Include="FS026_02Sql.vb" />
+    <Compile Include="FS029MethodSelecter.designer.vb">
+      <DependentUpon>FS029MethodSelecter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS029MethodSelecter.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FS029_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS029_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS029_01Form.designer.vb">
+      <DependentUpon>FS029_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS029_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS029_01Logic.vb" />
+    <Compile Include="FS029_01Sql.vb" />
+    <Compile Include="FS035_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS035_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS035_01Form.Designer.vb">
+      <DependentUpon>FS035_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS035_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS035_01Logic.vb" />
+    <Compile Include="FS035_01Sql.vb" />
+    <Compile Include="FS999_01Form.Designer.vb">
+      <DependentUpon>FS999_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS999_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS999_01Logic.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Settings.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="FC999_99Form.resx">
+      <DependentUpon>FC999_99Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL001.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL002.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL003.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL003.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL004.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL005.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL005.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL006.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL006.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL007_BK.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL007_BK.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL007.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL007.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL007sub.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL007sub.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL008.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL008.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL009.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL009.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL010.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL010.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL011.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL011.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL012.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL012.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL013.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL013.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL014.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL014.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FL015.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FL015.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR001.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR003.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR003.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR004.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR005.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR005.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR006.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR006.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR007.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR007.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR008.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR008.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR009.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR009.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR010.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR010.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR011.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR011.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR012.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR012.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR013.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR013.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR014.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR014.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR015.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR015.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR016.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR016.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR017.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR017.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR018.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR018.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR019.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR019.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR020.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR020.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR020sub.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR020sub.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR021.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR021.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR022.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR022.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR023.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR023.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR024.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR024.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR024_4gyou.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR024_4gyou.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR024_tate.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR024_tate.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR025.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR025.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR026.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR026.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR027.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR027.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR028.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR028.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR030.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR030.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR031.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR031.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FR032.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FR032.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS001_01Form.resx">
+      <DependentUpon>FS001_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS014_03Form.resx">
+      <DependentUpon>FS014_03Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS014_02Form.resx">
+      <DependentUpon>FS014_02Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS014_01Form.resx">
+      <DependentUpon>FS014_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS002_01Form.resx">
+      <DependentUpon>FS002_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS002_01TantoshaForm.resx">
+      <DependentUpon>FS002_01TantoshaForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS002_02Form.resx">
+      <DependentUpon>FS002_02Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS002_03Form.resx">
+      <DependentUpon>FS002_03Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS005_01Form.resx">
+      <DependentUpon>FS005_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS007_01Form.resx">
+      <DependentUpon>FS007_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS009_01Form.resx">
+      <DependentUpon>FS009_01Form.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS011_01Form.resx">
+      <DependentUpon>FS011_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS012_01Form.resx">
+      <DependentUpon>FS012_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS015_01Form.resx">
+      <DependentUpon>FS015_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS016_01Form.resx">
+      <DependentUpon>FS016_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS017_01Form.resx">
+      <DependentUpon>FS017_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS018_01Form.resx">
+      <DependentUpon>FS018_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS020_01Form.resx">
+      <DependentUpon>FS020_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS021_01Form.resx">
+      <DependentUpon>FS021_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS021_02Form.resx">
+      <DependentUpon>FS021_02Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS021_03Form.resx">
+      <DependentUpon>FS021_03Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS024_01Form.resx">
+      <DependentUpon>FS024_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS026_01Form.resx">
+      <DependentUpon>FS026_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS026_02Form.resx">
+      <DependentUpon>FS026_02Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS029MethodSelecter.resx">
+      <DependentUpon>FS029MethodSelecter.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS029_01Form.resx">
+      <DependentUpon>FS029_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS031_02Form.resx">
+      <DependentUpon>FS031_02Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS031_02InputQty.resx">
+      <DependentUpon>FS031_02InputQty.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS031_03Form.resx">
+      <DependentUpon>FS031_03Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS031_04Form.resx">
+      <DependentUpon>FS031_04Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS031_04InputQty.resx">
+      <DependentUpon>FS031_04InputQty.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS035_01Form.resx">
+      <DependentUpon>FS035_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS999_01Form.resx">
+      <DependentUpon>FS999_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FC999_99Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS001_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS002_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS002_01TantoshaForm.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS002_02Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS002_03Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS005_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS007_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS009_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS011_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS012_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS014_01Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS014_02Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.FS014_03Form.resources" />
+    <EmbeddedResource Include="obj\Debug\TJMDesign.Fpi.FpiSystem.Resources.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="FL002Ds.xsc">
+      <DependentUpon>FL002Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL002Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL002Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL002Ds.xss">
+      <DependentUpon>FL002Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL003Ds.xsc">
+      <DependentUpon>FL003Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL003Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL003Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL003Ds.xss">
+      <DependentUpon>FL003Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL004Ds.xsc">
+      <DependentUpon>FL004Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL004Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL004Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL004Ds.xss">
+      <DependentUpon>FL004Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL005Ds.xsc">
+      <DependentUpon>FL005Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL005Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL005Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL005Ds.xss">
+      <DependentUpon>FL005Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL006Ds.xsc">
+      <DependentUpon>FL006Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL006Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL006Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL006Ds.xss">
+      <DependentUpon>FL006Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL007Ds.xsc">
+      <DependentUpon>FL007Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL007Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL007Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL007Ds.xss">
+      <DependentUpon>FL007Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL008Ds.xsc">
+      <DependentUpon>FL008Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL008Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL008Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FL008Ds.xss">
+      <DependentUpon>FL008Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL009Ds.xsc">
+      <DependentUpon>FL009Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL009Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL009Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FL009Ds.xss">
+      <DependentUpon>FL009Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL010Ds.xsc">
+      <DependentUpon>FL010Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL010Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL010Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FL010Ds.xss">
+      <DependentUpon>FL010Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL011Ds.xsc">
+      <DependentUpon>FL011Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL011Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL011Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FL011Ds.xss">
+      <DependentUpon>FL011Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL012Ds.xsc">
+      <DependentUpon>FL012Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL012Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL012Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FL012Ds.xss">
+      <DependentUpon>FL012Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL013Ds.xsc">
+      <DependentUpon>FL013Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL013Ds.xsd" />
+    <None Include="FL013Ds.xss">
+      <DependentUpon>FL013Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL014Ds.xsc">
+      <DependentUpon>FL014Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL014Ds.xsd" />
+    <None Include="FL014Ds.xss">
+      <DependentUpon>FL014Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL015Ds.xsc">
+      <DependentUpon>FL015Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL015Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL015Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL015Ds.xss">
+      <DependentUpon>FL015Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR001Ds.xsc">
+      <DependentUpon>FR001Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR001Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR001Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR001Ds.xss">
+      <DependentUpon>FR001Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR003Ds.xsc">
+      <DependentUpon>FR003Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR003Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR003Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR003Ds.xss">
+      <DependentUpon>FR003Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR004Ds.xsc">
+      <DependentUpon>FR004Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR004Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR004Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR004Ds.xss">
+      <DependentUpon>FR004Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR005Ds.xsc">
+      <DependentUpon>FR005Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR005Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR005Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR005Ds.xss">
+      <DependentUpon>FR005Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR006Ds.xsc">
+      <DependentUpon>FR006Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR006Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR006Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR006Ds.xss">
+      <DependentUpon>FR006Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR007Ds.xsc">
+      <DependentUpon>FR007Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR007Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR007Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR007Ds.xss">
+      <DependentUpon>FR007Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR008Ds.xsc">
+      <DependentUpon>FR008Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR008Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR008Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR008Ds.xss">
+      <DependentUpon>FR008Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR009Ds.xsc">
+      <DependentUpon>FR009Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR009Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR009Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR009Ds.xss">
+      <DependentUpon>FR009Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL001Ds.xsc">
+      <DependentUpon>FL001Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FL001Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FL001Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FL001Ds.xss">
+      <DependentUpon>FL001Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR010Ds.xsc">
+      <DependentUpon>FR010Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR010Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR010Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR010Ds.xss">
+      <DependentUpon>FR010Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR011Ds.xsc">
+      <DependentUpon>FR011Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR011Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR011Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR011Ds.xss">
+      <DependentUpon>FR011Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR012Ds.xsc">
+      <DependentUpon>FR012Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR012Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR012Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR012Ds.xss">
+      <DependentUpon>FR012Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR013Ds.xsc">
+      <DependentUpon>FR013Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR013Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR013Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR013Ds.xss">
+      <DependentUpon>FR013Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR014Ds.xsc">
+      <DependentUpon>FR014Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR014Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR014Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR014Ds.xss">
+      <DependentUpon>FR014Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR015Ds.xsc">
+      <DependentUpon>FR015Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR015Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR015Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR015Ds.xss">
+      <DependentUpon>FR015Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR016Ds.xsc">
+      <DependentUpon>FR016Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR016Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR016Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR016Ds.xss">
+      <DependentUpon>FR016Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR017Ds.xsc">
+      <DependentUpon>FR017Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR017Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR017Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR017Ds.xss">
+      <DependentUpon>FR017Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR018Ds.xsc">
+      <DependentUpon>FR018Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR018Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR018Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR018Ds.xss">
+      <DependentUpon>FR018Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR019Ds.xsc">
+      <DependentUpon>FR019Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR019Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR019Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR019Ds.xss">
+      <DependentUpon>FR019Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR020Ds.xsc">
+      <DependentUpon>FR020Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR020Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR020Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR020Ds.xss">
+      <DependentUpon>FR020Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR020subDs.xsc">
+      <DependentUpon>FR020subDs.xsd</DependentUpon>
+    </None>
+    <None Include="FR020subDs.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR020subDs.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR020subDs.xss">
+      <DependentUpon>FR020subDs.xsd</DependentUpon>
+    </None>
+    <None Include="FR021Ds.xsc">
+      <DependentUpon>FR021Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR021Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR021Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR021Ds.xss">
+      <DependentUpon>FR021Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR022Ds.xsc">
+      <DependentUpon>FR022Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR022Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR022Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR022Ds.xss">
+      <DependentUpon>FR022Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR023Ds.xsc">
+      <DependentUpon>FR023Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR023Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR023Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR023Ds.xss">
+      <DependentUpon>FR023Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR024Ds.xsc">
+      <DependentUpon>FR024Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR024Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR024Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR024Ds.xss">
+      <DependentUpon>FR024Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR025Ds.xsc">
+      <DependentUpon>FR025Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR025Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR025Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR025Ds.xss">
+      <DependentUpon>FR025Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR026Ds.xsc">
+      <DependentUpon>FR026Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR026Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR026Ds1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR026Ds.xss">
+      <DependentUpon>FR026Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR027Ds.xsc">
+      <DependentUpon>FR027Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR027Ds.xsd" />
+    <None Include="FR027Ds.xss">
+      <DependentUpon>FR027Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR028Ds.xsc">
+      <DependentUpon>FR028Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR028Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR028Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR028Ds.xss">
+      <DependentUpon>FR028Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR030Ds.xsc">
+      <DependentUpon>FR030Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR030Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR030Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR030Ds.xss">
+      <DependentUpon>FR030Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR031Ds.xsc">
+      <DependentUpon>FR031Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR031Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR031Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FR031Ds.xss">
+      <DependentUpon>FR031Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR032Ds.xsc">
+      <DependentUpon>FR032Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FR032Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FR032Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FR032Ds.xss">
+      <DependentUpon>FR032Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS001_01Ds.xsc">
+      <DependentUpon>FS001_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS001_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS001_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS001_01Ds.xss">
+      <DependentUpon>FS001_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_03Ds.xsc">
+      <DependentUpon>FS014_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_03Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS014_03Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS014_03Ds.xss">
+      <DependentUpon>FS014_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_02Ds.xsc">
+      <DependentUpon>FS014_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_02Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS014_02Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS014_02Ds.xss">
+      <DependentUpon>FS014_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_01Ds.xsc">
+      <DependentUpon>FS014_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS014_01Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS014_01Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS014_01Ds.xss">
+      <DependentUpon>FS014_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_01Ds.xsc">
+      <DependentUpon>FS002_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS002_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS002_01Ds.xss">
+      <DependentUpon>FS002_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_02Ds.xsc">
+      <DependentUpon>FS002_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_02Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS002_02Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS002_02Ds.xss">
+      <DependentUpon>FS002_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_03Ds.xsc">
+      <DependentUpon>FS002_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS002_03Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS002_03Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS002_03Ds.xss">
+      <DependentUpon>FS002_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS005_01Ds.xsc">
+      <DependentUpon>FS005_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS005_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS005_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS005_01Ds.xss">
+      <DependentUpon>FS005_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS009_01Ds.xsc">
+      <DependentUpon>FS009_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS009_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS009_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS009_01Ds.xss">
+      <DependentUpon>FS009_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS011_01Ds.xsc">
+      <DependentUpon>FS011_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS011_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS011_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS011_01Ds.xss">
+      <DependentUpon>FS011_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS018_01Ds.xsc">
+      <DependentUpon>FS018_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS018_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS018_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS018_01Ds.xss">
+      <DependentUpon>FS018_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_01Ds.xsc">
+      <DependentUpon>FS021_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_01Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS021_01Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS021_01Ds.xss">
+      <DependentUpon>FS021_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_02Ds.xsc">
+      <DependentUpon>FS021_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_02Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS021_02Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS021_02Ds.xss">
+      <DependentUpon>FS021_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_03Ds.xsc">
+      <DependentUpon>FS021_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS021_03Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS021_03Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS021_03Ds.xss">
+      <DependentUpon>FS021_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS026_01Ds.xsc">
+      <DependentUpon>FS026_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS026_01Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS026_01Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS026_01Ds.xss">
+      <DependentUpon>FS026_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS026_02Ds.xsc">
+      <DependentUpon>FS026_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS026_02Ds.xsd" />
+    <None Include="FS026_02Ds.xss">
+      <DependentUpon>FS026_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS029_01Ds.xsc">
+      <DependentUpon>FS029_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS029_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS029_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS029_01Ds.xss">
+      <DependentUpon>FS029_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_02Ds.xsc">
+      <DependentUpon>FS031_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_02Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS031_02Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS031_02Ds.xss">
+      <DependentUpon>FS031_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_03Ds.xsc">
+      <DependentUpon>FS031_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_03Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS031_03Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS031_03Ds.xss">
+      <DependentUpon>FS031_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_04Ds.xsc">
+      <DependentUpon>FS031_04Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS031_04Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS031_04Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS031_04Ds.xss">
+      <DependentUpon>FS031_04Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS035_01Ds.xsc">
+      <DependentUpon>FS035_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS035_01Ds.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS035_01Ds.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="FS035_01Ds.xss">
+      <DependentUpon>FS035_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="obj\Debug\build.force" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <None Include="obj\Debug\FpiSystem.vbproj.CopyComplete" />
+    <None Include="obj\Debug\FpiSystem.vbproj.CoreCompileInputs.cache" />
+    <None Include="obj\Debug\FpiSystem.vbproj.GenerateResource.cache" />
+    <None Include="obj\Debug\FpiSystem.vbprojAssemblyReference.cache" />
+    <None Include="obj\Release\FpiSystem.vbproj.CoreCompileInputs.cache" />
+    <None Include="obj\x64\Release\FpiSystem.vbproj.CoreCompileInputs.cache" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FpiBase\FpiBase.vbproj">
+      <Project>{DB9AB229-E4F8-4808-AB51-B07BDA353E6E}</Project>
+      <Name>FpiBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FpiCommon\FpiCommon.vbproj">
+      <Project>{8befa3ef-7c74-47fd-98ca-b3cf735bf22f}</Project>
+      <Name>FpiCommon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FpiInquiry\FpiInquiry.vbproj">
+      <Project>{2EE64D71-F523-4F79-9492-B3A8FAEF3EF9}</Project>
+      <Name>FpiInquiry</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{94E38DFF-614B-4CBD-B67C-F211BB35CE8B}" />
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\CrystalDecisions.CrystalReports.Engine.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.ClientDoc.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.CommLayer.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.CommonControls.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.CommonObjectModel.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.CubeDefModel.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.DataDefModel.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.DataSetConversion.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.ObjectFactory.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.Prompting.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.ReportDefModel.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportAppServer.XmlSerialize.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.ReportSource.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.Shared.dll" />
+    <Content Include="bin\Debug\CrystalDecisions.Windows.Forms.dll" />
+    <Content Include="bin\Debug\FlashControlV71.dll" />
+    <Content Include="bin\Debug\FpiBase.dll" />
+    <Content Include="bin\Debug\FpiBase.pdb" />
+    <Content Include="bin\Debug\FpiCommon.dll" />
+    <Content Include="bin\Debug\FpiCommon.pdb" />
+    <Content Include="bin\Debug\FpiInquiry.dll" />
+    <Content Include="bin\Debug\FpiInquiry.pdb" />
+    <Content Include="bin\Debug\FpiSystem.dll" />
+    <Content Include="bin\Debug\FpiSystem.pdb" />
+    <Content Include="bin\Debug\log4net.dll" />
+    <Content Include="bin\Debug\log4net.xml" />
+    <Content Include="bin\Debug\MetroFramework.Design.dll" />
+    <Content Include="bin\Debug\MetroFramework.dll" />
+    <Content Include="bin\Debug\MetroFramework.Fonts.dll" />
+    <Content Include="bin\Debug\ShockwaveFlashObjects.dll" />
+    <Content Include="bin\Debug\stdole.dll" />
+    <EmbeddedResource Include="FS029_sel00.bmp" />
+    <EmbeddedResource Include="FS029_sel01.bmp" />
+    <EmbeddedResource Include="FS029_sel09.bmp" />
+    <EmbeddedResource Include="FS029_sel88.bmp" />
+    <Content Include="obj\Debug\FpiSystem.dll" />
+    <Content Include="obj\Debug\FpiSystem.pdb" />
+    <Content Include="obj\Debug\FpiSystem.vbproj.FileListAbsolute.txt" />
+    <Content Include="obj\Debug\TempPE\DataSet1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\DataSet2.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL001.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL001Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL002.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL002Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL003.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL003Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL003_BK - コピー.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL003_BK.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL004.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL004Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL005.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL005Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL006.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL006Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL007.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL007Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL007Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL007sub.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL008.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL008Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL008Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL009.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL009Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL009Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL010.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL010Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL010Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL011.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL011Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL011Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL012.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL012Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FL012Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR001 - コピー.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR001.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR001Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR003.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR003Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR004.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR004Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005Ds .Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005Ds_BK.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005Ds_TEST.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005rpt.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR005_TEST.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR006.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR006Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR007.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR007Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR008.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR008Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR009.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR009Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR010.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR010Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR010_BK.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR011.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR011Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR012.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR012Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR013.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR013Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR014.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR014Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR015.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR015Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR016.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR016Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR016Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR016Ds_1xsd.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR016_1.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR017 - コピー.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR017.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR017Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR017Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR017_NG.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR018 - コピー.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR018.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR018Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR018Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR019.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR0191.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR0192.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR019Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR019Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR019Ds2.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020 - コピー.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020 _sub.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020Ds _BK.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020Ds2.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020DsSub.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020sub.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020sub.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020sub1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020subDs.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020subDs1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020subrpt.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020_2.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR020_BK.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR021.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR021Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR021Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR022.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR022Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR022Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR022Ds_NG.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR023.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR023Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR023Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024_3gyou.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024_4gyou.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024_BK.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR024_tate.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR025.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR025Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR025Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR026.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR026Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR026Ds1.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR026_BK.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR027.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR027Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR028.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FR028Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS001_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS002_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS002_02Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS002_03Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS005_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS009_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS011_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS014_01Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS014_02Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\FS014_03Ds.Designer.vb.dll" />
+    <Content Include="obj\Debug\TempPE\My Project.Resources.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL001.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL001Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL002.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL002Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL003.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL003Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL004.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL004Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL005.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL005Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL006.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FL006Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR001.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR001Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR003.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR003Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR004.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR004Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR005.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR005Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR006.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR006Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR007.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR007Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR008.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR008Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR009.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR009Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR010.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR010Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR011.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR011Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR012.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR012Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR013.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR013Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR014.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR014Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR015.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR015Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR016.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR016Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR017.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR017Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR018.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR018Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR019.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR019Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR020.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR020Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR020sub.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR020subDs.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR021.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR021Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR022.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FR023.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS001_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS002_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS002_02Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS002_03Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS005_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS009_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS011_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS014_01Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS014_02Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\FS014_03Ds.Designer.vb.dll" />
+    <Content Include="obj\x64\Debug\TempPE\My Project.Resources.Designer.vb.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Release\" />
+    <Folder Include="bin\x64\Debug\" />
+    <Folder Include="bin\x64\Release\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

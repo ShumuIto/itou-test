@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FL009Ds" targetNamespace="http://tempuri.org/FL009Ds.xsd" xmlns:mstns="http://tempuri.org/FL009Ds.xsd" xmlns="http://tempuri.org/FL009Ds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FL009Ds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="FL009Ds" msprop:Generator_UserDSName="FL009Ds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="FL009Dt" msprop:Generator_TableClassName="FL009DtDataTable" msprop:Generator_TableVarName="tableFL009Dt" msprop:Generator_TablePropName="FL009Dt" msprop:Generator_RowDeletingName="FL009DtRowDeleting" msprop:Generator_RowChangingName="FL009DtRowChanging" msprop:Generator_RowEvHandlerName="FL009DtRowChangeEventHandler" msprop:Generator_RowDeletedName="FL009DtRowDeleted" msprop:Generator_UserTableName="FL009Dt" msprop:Generator_RowChangedName="FL009DtRowChanged" msprop:Generator_RowEvArgName="FL009DtRowChangeEvent" msprop:Generator_RowClassName="FL009DtRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="shukkasaki_tel_no" msprop:Generator_ColumnVarNameInTable="columnshukkasaki_tel_no" msprop:Generator_ColumnPropNameInRow="shukkasaki_tel_no" msprop:Generator_ColumnPropNameInTable="shukkasaki_tel_noColumn" msprop:Generator_UserColumnName="shukkasaki_tel_no" type="xs:string" minOccurs="0" />
+              <xs:element name="shukkasaki_shikuchouson" msprop:Generator_ColumnVarNameInTable="columnshukkasaki_shikuchouson" msprop:Generator_ColumnPropNameInRow="shukkasaki_shikuchouson" msprop:Generator_ColumnPropNameInTable="shukkasaki_shikuchousonColumn" msprop:Generator_UserColumnName="shukkasaki_shikuchouson" type="xs:string" minOccurs="0" />
+              <xs:element name="shukkasaki_address_1" msprop:Generator_ColumnVarNameInTable="columnshukkasaki_address_1" msprop:Generator_ColumnPropNameInRow="shukkasaki_address_1" msprop:Generator_ColumnPropNameInTable="shukkasaki_address_1Column" msprop:Generator_UserColumnName="shukkasaki_address_1" type="xs:string" minOccurs="0" />
+              <xs:element name="shukkasaki_address_2" msprop:Generator_ColumnVarNameInTable="columnshukkasaki_address_2" msprop:Generator_ColumnPropNameInRow="shukkasaki_address_2" msprop:Generator_ColumnPropNameInTable="shukkasaki_address_2Column" msprop:Generator_UserColumnName="shukkasaki_address_2" type="xs:string" minOccurs="0" />
+              <xs:element name="sales_order_no" msprop:Generator_ColumnVarNameInTable="columnsales_order_no" msprop:Generator_ColumnPropNameInRow="sales_order_no" msprop:Generator_ColumnPropNameInTable="sales_order_noColumn" msprop:Generator_UserColumnName="sales_order_no" type="xs:string" minOccurs="0" />
+              <xs:element name="shukkasaki_name" msprop:Generator_ColumnVarNameInTable="columnshukkasaki_name" msprop:Generator_ColumnPropNameInRow="shukkasaki_name" msprop:Generator_ColumnPropNameInTable="shukkasaki_nameColumn" msprop:Generator_UserColumnName="shukkasaki_name" type="xs:string" minOccurs="0" />
+              <xs:element name="shukka_info" msprop:Generator_ColumnVarNameInTable="columnshukka_info" msprop:Generator_ColumnPropNameInRow="shukka_info" msprop:Generator_ColumnPropNameInTable="shukka_infoColumn" msprop:Generator_UserColumnName="shukka_info" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
