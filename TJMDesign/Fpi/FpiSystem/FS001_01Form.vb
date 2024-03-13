@@ -89,6 +89,8 @@ Public Class FS001_01Form
     'Dim others_Msg As String = "その他エラーがあったオーダー："
     ' ↑ 指摘(2022.11.14分)の対応
     Dim msg_Byte As Integer = 164
+
+
 #End Region
 
     ''' <summary>
@@ -251,7 +253,7 @@ Public Class FS001_01Form
         Try
             '本日の処理数セット
             Dim FS0010101Ds As DataSet = Lg.GetTranCount(connection, Me.TerminalIdLabel.Text, masterValue.order_status, masterValue.count_reset_time)
-            Me.TranCountTextBox.Text = FS0010101Ds.Tables(0).Rows.Count
+            Me.TranCountTextBox.Text = DistinctTransactionLog(FS0010101Ds.Tables(0), "key_value").Rows.Count
         Catch ex As Exception
             Throw ex
         End Try
@@ -264,6 +266,9 @@ Public Class FS001_01Form
         connection.Open()
         connectionPrint.Open()
         connectionInfoForCamDB.Open()
+
+
+
 
     End Sub
 
@@ -283,8 +288,11 @@ Public Class FS001_01Form
     End Sub
 
     ''' テキストボックスのフォントサイズ対応
+    ''' #12636対応 2023/11/17 田尻　文字数制限の追記
     Private Sub OrderNoTextBoxPre_TextChanged(sender As Object, e As EventArgs) Handles OrderNoTextBoxPre.TextChanged
-        OrderNoTextBox.Text = OrderNoTextBoxPre.Text
+        If (Me.OrderNoTextBoxPre.Text.Length = 10) Or (Me.OrderNoTextBoxPre.Text.Length = 6 And Me.KouteiIdLabel.Text = "00028" And Me.ReprintCheckBox.Checked = False) Then
+            OrderNoTextBox.Text = OrderNoTextBoxPre.Text
+        End If
     End Sub
 
     ''' <summary>
@@ -854,7 +862,7 @@ Public Class FS001_01Form
 
         '---本日の処理数表示---
         Dim FS0010101Ds As DataSet = Lg.GetTranCount(connectionPrint, Me.TerminalIdLabel.Text, masterValue.order_status, masterValue.count_reset_time)
-        SetShoriNum(FS0010101Ds.Tables(0).Rows.Count)
+        SetShoriNum(DistinctTransactionLog(FS0010101Ds.Tables(0), "key_value").Rows.Count)
         'Me.TranCountTextBox.Text = FS0010101Ds.Tables(0).Rows.Count
 
         '正常終了時にTrueを返す
@@ -1113,6 +1121,12 @@ Public Class FS001_01Form
 
             Return False
         End Try
+
+        '#12664対応　2023/11/08 田尻　print_order_type が 1の場合はfc003resultの値が親オーダー番号とオーダー番号が同じ(エラーコード:FE00003)であっても、異常終了しない
+        If masterValue.print_order_type.Equals("1") And fc003result.Equals("FE00003") Then
+            fc003result = "ZC00001"
+        End If
+
         '戻り値が正常以外の場合、処理を中断する
         If (Mc.Messages(fc003result).Equals(ConstCommon.ZC00001)) Then
             '何もしない
@@ -1143,7 +1157,7 @@ Public Class FS001_01Form
         Dim Lg As FS001_01Logic = New FS001_01Logic
         '---本日の処理数表示---
         Dim FS0010101Ds As DataSet = Lg.GetTranCount(connectionPrint, Me.TerminalIdLabel.Text, masterValue.order_status, masterValue.count_reset_time)
-        SetShoriNum(FS0010101Ds.Tables(0).Rows.Count)
+        SetShoriNum(DistinctTransactionLog(FS0010101Ds.Tables(0), "key_value").Rows.Count)
         'Me.TranCountTextBox.Text = FS0010101Ds.Tables(0).Rows.Count
 
         '正常終了時にTrueを返す
@@ -1298,7 +1312,7 @@ Public Class FS001_01Form
 
         '---本日の処理数表示---
         Dim FS0010101Ds As DataSet = Lg.GetTranCount(connectionPrint, Me.TerminalIdLabel.Text, masterValue.order_status, masterValue.count_reset_time)
-        SetShoriNum(FS0010101Ds.Tables(0).Rows.Count)
+        SetShoriNum(DistinctTransactionLog(FS0010101Ds.Tables(0), "key_value").Rows.Count)
         'Me.TranCountTextBox.Text = FS0010101Ds.Tables(0).Rows.Count
 
         '正常終了を返す
@@ -1312,6 +1326,8 @@ Public Class FS001_01Form
     ''' <returns>true/false</returns>異常終了時はその時点でfalseを返す
     Private Function ExecCommonProccessSub(ByVal orderNoPrm As String, ByVal iiarrayin As Integer) As Boolean
         Dim tmpDNo As String
+
+
 
         '工程マスタ.一時置場採番=4の場合
         If (masterValue.location_no_type.Equals("4")) Then
@@ -1472,6 +1488,10 @@ Public Class FS001_01Form
             Return False
         End Try
 
+        '#12664対応　2023/11/08 田尻　print_order_type が 1の場合はfc003resultの値が親オーダー番号とオーダー番号が同じ(エラーコード:FE00003)であっても、異常終了しない
+        If masterValue.print_order_type.Equals("1") And fc003result.Equals("FE00003") Then
+            fc003result = "ZC00001"
+        End If
         '戻り値が正常以外の場合、処理を中断する
         If (Mc.Messages(fc003result).Equals(ConstCommon.ZC00001)) Then
             '何もしない
@@ -1486,7 +1506,8 @@ Public Class FS001_01Form
         Dim Lg As FS001_01Logic = New FS001_01Logic
         '---本日の処理数表示---
         Dim FS0010101Ds As DataSet = Lg.GetTranCount(connectionPrint, Me.TerminalIdLabel.Text, masterValue.order_status, masterValue.count_reset_time)
-        SetShoriNum(FS0010101Ds.Tables(0).Rows.Count)
+        '#12644 重複削除対応
+        SetShoriNum(DistinctTransactionLog(FS0010101Ds.Tables(0), "key_value").Rows.Count)
         'Me.TranCountTextBox.Text = FS0010101Ds.Tables(0).Rows.Count
 
         '正常終了時にTrueを返す
@@ -1553,135 +1574,139 @@ Public Class FS001_01Form
 
         '工程マスタ.出力帳票=1（加工ラベル）の場合
         If (masterValue.print_report_type.Equals("1")) Then
-            '入力エラーチェック
-            '画面.オーダーNo　＝　参照番号 の場合
-            ''If (Me.OrderNoTextBox.Text.Equals(orderNoInfo.oya_order_no)) Then
-            If (orderNoPrm.Equals(orderNoInfo.oya_order_no)) Then
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00003")),
+            '#12664対応　2023/11/08 田尻　print_order_typeが1の場合、オーダー番号と親オーダー番号が一致してもエラー処理は行わない
+            If Not masterValue.print_order_type.Equals("1") Then
+
+                '入力エラーチェック
+                '画面.オーダーNo　＝　参照番号 の場合
+                ''If (Me.OrderNoTextBox.Text.Equals(orderNoInfo.oya_order_no)) Then
+                If (orderNoPrm.Equals(orderNoInfo.oya_order_no)) Then
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00003")),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        MessageBox.Show(
                             String.Format(Mc.Messages("FE00003")),
                             "エラー",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00003"))
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00003"))
+                    End If
+                    Return False
                 End If
-                Return False
-            End If
 
-            '出力エラーチェック
-            '出力対象オーダーNo = 参照番号 の場合
-            If (outputOrderNo.Equals(orderNoInfo.oya_order_no)) Then
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00027")),
+                '出力エラーチェック
+                '出力対象オーダーNo = 参照番号 の場合
+                If (outputOrderNo.Equals(orderNoInfo.oya_order_no)) Then
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00027")),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        MessageBox.Show(
                         String.Format(Mc.Messages("FE00027")),
                         "エラー",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00027"))
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00027"))
 
+                    End If
+                    Return False
                 End If
-                Return False
             End If
 
-                '---FL003出力処理---
-                Dim FL003rpt As New FL003
-            Try
+            '---FL003出力処理---
+            Dim FL003rpt As New FL003
+                Try
 
-                'データ取得
-                'Dim FL003Ds = Lg.CreateFL003Dataset(connection, outputOrderNo, connectionInfoForCamDB, Me.ReprintCheckBox.CheckState, marunakaCSVPath1, marunakaCSVPath2)
-                Dim FL003Ds = Lg.CreateFL003Dataset(connectionPrint, outputOrderNo, connectionInfoForCamDB, Me.ReprintCheckBox.CheckState, marunakaCSVPath1, marunakaCSVPath2) '#12030対応
-                '出力対象が0件の場合、印刷処理を止める
-                If (FL003Ds.Tables("FL003Dt").Rows.Count > 0) Then
-                    'クリスタルレポートのデータソースにデータセット
-                    FL003rpt.SetDataSource(FL003Ds)
-                    '出力先プリンタ名を指定
-                    FL003rpt.PrintOptions.PrinterName = LabelPrinterName3
-                    'printerOptions.PrinterName = LabelPrinterName3
-                    'クリスタルレポートをプリンタに出力する
-                    FL003rpt.PrintToPrinter(1, False, 0, 0)
-                    'FL003rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
+                    'データ取得
+                    'Dim FL003Ds = Lg.CreateFL003Dataset(connection, outputOrderNo, connectionInfoForCamDB, Me.ReprintCheckBox.CheckState, marunakaCSVPath1, marunakaCSVPath2)
+                    Dim FL003Ds = Lg.CreateFL003Dataset(connectionPrint, outputOrderNo, connectionInfoForCamDB, Me.ReprintCheckBox.CheckState, marunakaCSVPath1, marunakaCSVPath2) '#12030対応
+                    '出力対象が0件の場合、印刷処理を止める
+                    If (FL003Ds.Tables("FL003Dt").Rows.Count > 0) Then
+                        'クリスタルレポートのデータソースにデータセット
+                        FL003rpt.SetDataSource(FL003Ds)
+                        '出力先プリンタ名を指定
+                        FL003rpt.PrintOptions.PrinterName = LabelPrinterName3
+                        'printerOptions.PrinterName = LabelPrinterName3
+                        'クリスタルレポートをプリンタに出力する
+                        FL003rpt.PrintToPrinter(1, False, 0, 0)
+                        'FL003rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
 
-                    '完了文言を設定
-                    completeMessage = "加工ラベル"
+                        '完了文言を設定
+                        completeMessage = "加工ラベル"
 
-                Else
-                    '#12030対応
-                    If hidoki_flag Then
-                        '非同期の場合は、メッセージボックスの表示は行わない
-                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00015")),
-                                       Me.[GetType]().Name)
                     Else
-                        '同期の場合
-                        MessageBox.Show(
+                        '#12030対応
+                        If hidoki_flag Then
+                            '非同期の場合は、メッセージボックスの表示は行わない
+                            LogCommon.LogInfo(String.Format(Mc.Messages("FE00015")),
+                                       Me.[GetType]().Name)
+                        Else
+                            '同期の場合
+                            MessageBox.Show(
                             String.Format(Mc.Messages("FE00015")),
                             "エラー",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
 
-                        'メッセージを画面に出力する
-                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00015"))
-                    End If
-                    FL003rpt.Close()
-                    FL003rpt.Dispose()
-                    GC.Collect()
-                    Try
-                        'ログにエラーメッセージを出力する
-                        LogCommon.LogError("FL003_加工ラベル " + String.Format(Mc.Messages("FE00015")) + " (オーダー番号" + outputOrderNo + ")",
+                            'メッセージを画面に出力する
+                            Me.MessageLabel.Text = String.Format(Mc.Messages("FE00015"))
+                        End If
+                        FL003rpt.Close()
+                        FL003rpt.Dispose()
+                        GC.Collect()
+                        Try
+                            'ログにエラーメッセージを出力する
+                            LogCommon.LogError("FL003_加工ラベル " + String.Format(Mc.Messages("FE00015")) + " (オーダー番号" + outputOrderNo + ")",
                                        New Exception(),
                                        Me.[GetType]().Name)
-                    Catch ex As Exception
-                    End Try
-                    Return False
-                End If
-            Catch ex As Exception
-                'LogCommon.LogError(String.Format(Mc.Messages("FE00029"), "FL003_加工ラベル"),
-                LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル"),
+                        Catch ex As Exception
+                        End Try
+                        Return False
+                    End If
+                Catch ex As Exception
+                    'LogCommon.LogError(String.Format(Mc.Messages("FE00029"), "FL003_加工ラベル"),
+                    LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル"),
                                     ex,
                                     Me.[GetType]().Name)
 
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル"),
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル"),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    'エラーが発生した為、イベント処理を中断する
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        'エラーが発生した為、イベント処理を中断する
+                        MessageBox.Show(
                     String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル"),
                     "エラー",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル")
-                End If
-                Return False
-            Finally
-                FL003rpt.Close()
-                FL003rpt.Dispose()
-                GC.Collect()
-            End Try
-        End If
-        '工程マスタ.出力帳票=2（出荷ラベル）の場合
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL003_加工ラベル")
+                    End If
+                    Return False
+                Finally
+                    FL003rpt.Close()
+                    FL003rpt.Dispose()
+                    GC.Collect()
+                End Try
+            End If
+            '工程マスタ.出力帳票=2（出荷ラベル）の場合
 
-        If (masterValue.print_report_type.Equals("2")) Then
+            If (masterValue.print_report_type.Equals("2")) Then
             '出力エラーチェック
             '出力対象オーダーNo = 参照番号 の場合
             'If Not (outputOrderNo.Equals(orderNoInfo.oya_order_no)) Then
@@ -1886,199 +1911,206 @@ Public Class FS001_01Form
 
         '工程マスタ.出力帳票=3（収納用出荷ラベル）
         If (masterValue.print_report_type.Equals("3")) Then
-            '入力エラーチェック
-            '画面.オーダーNo　＝　参照番号 の場合
-            If (orderNoPrm.Equals(orderNoInfo.oya_order_no)) Then
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00003")),
+
+            '#12664対応　2023/11/08 田尻　print_order_typeが1の場合、オーダー番号と親オーダー番号が一致してもエラー処理は行わない
+            If Not masterValue.print_order_type.Equals("1") Then
+
+
+                '入力エラーチェック
+                '画面.オーダーNo　＝　参照番号 の場合
+                If (orderNoPrm.Equals(orderNoInfo.oya_order_no)) Then
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00003")),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        MessageBox.Show(
                             String.Format(Mc.Messages("FE00003")),
                             "エラー",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00003"))
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00003"))
+                    End If
+                    Return False
                 End If
-                Return False
-            End If
 
-            '出力エラーチェック
-            '出力対象オーダーNo = 参照番号 の場合
-            If Not (outputOrderNo.Equals(orderNoInfo.oya_order_no)) Then
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00028")),
+                '出力エラーチェック
+                '出力対象オーダーNo = 参照番号 の場合
+                If Not (outputOrderNo.Equals(orderNoInfo.oya_order_no)) Then
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00028")),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        MessageBox.Show(
                         String.Format(Mc.Messages("FE00028")),
                         "エラー",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00028"))
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00028"))
+                    End If
+                    Return False
                 End If
-                Return False
+
             End If
 
             '---FL002出力処理---
             Dim FL002rpt As New FL002
-            Try
-                'データ取得
-                'Dim FL002Ds = Lg.CreateFL002Dataset(connection, outputOrderNo)
-                Dim FL002Ds = Lg.CreateFL002Dataset(connectionPrint, outputOrderNo) '#12030対応
-                '出力対象が0件の場合、印刷処理を止める
-                If (FL002Ds.Tables("FL002Dt").Rows.Count > 0) Then
-                    'クリスタルレポートのデータソースにデータセット
-                    FL002rpt.SetDataSource(FL002Ds)
-                    '出力先プリンタ名を指定
-                    FL002rpt.PrintOptions.PrinterName = LabelPrinterName2
-                    'クリスタルレポートをプリンタに出力する
-                    FL002rpt.PrintToPrinter(1, False, 0, 0)
+                Try
+                    'データ取得
+                    'Dim FL002Ds = Lg.CreateFL002Dataset(connection, outputOrderNo)
+                    Dim FL002Ds = Lg.CreateFL002Dataset(connectionPrint, outputOrderNo) '#12030対応
+                    '出力対象が0件の場合、印刷処理を止める
+                    If (FL002Ds.Tables("FL002Dt").Rows.Count > 0) Then
+                        'クリスタルレポートのデータソースにデータセット
+                        FL002rpt.SetDataSource(FL002Ds)
+                        '出力先プリンタ名を指定
+                        FL002rpt.PrintOptions.PrinterName = LabelPrinterName2
+                        'クリスタルレポートをプリンタに出力する
+                        FL002rpt.PrintToPrinter(1, False, 0, 0)
 
-                    '完了文言を設定
-                    completeMessage = "収納用出荷ラベル"
-                Else
-                    '#12030対応
-                    If hidoki_flag Then
-                        '非同期の場合は、メッセージボックスの表示は行わない
-                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00015")),
-                                       Me.[GetType]().Name)
+                        '完了文言を設定
+                        completeMessage = "収納用出荷ラベル"
                     Else
-                        '同期の場合
-                        MessageBox.Show(
+                        '#12030対応
+                        If hidoki_flag Then
+                            '非同期の場合は、メッセージボックスの表示は行わない
+                            LogCommon.LogInfo(String.Format(Mc.Messages("FE00015")),
+                                       Me.[GetType]().Name)
+                        Else
+                            '同期の場合
+                            MessageBox.Show(
                             String.Format(Mc.Messages("FE00015")),
                             "エラー",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
 
-                        'メッセージを画面に出力する
-                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00015"))
+                            'メッセージを画面に出力する
+                            Me.MessageLabel.Text = String.Format(Mc.Messages("FE00015"))
+                        End If
+                        Return False
                     End If
-                    Return False
-                End If
-            Catch ex As Exception
-                LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル"),
+                Catch ex As Exception
+                    LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル"),
                                     ex,
                                     Me.[GetType]().Name)
 
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル"),
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル"),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    'エラーが発生した為、イベント処理を中断する
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        'エラーが発生した為、イベント処理を中断する
+                        MessageBox.Show(
                     String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル"),
                     "エラー",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル")
-                End If
-                Return False
-            Finally
-                FL002rpt.Close()
-                FL002rpt.Dispose()
-                GC.Collect()
-            End Try
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL002_収納用出荷ラベル")
+                    End If
+                    Return False
+                Finally
+                    FL002rpt.Close()
+                    FL002rpt.Dispose()
+                    GC.Collect()
+                End Try
 
-            'FL002扉台車番号解放処理
-            Try
-                Lg.DeleteDoorMasterUpdateLocationNo(connection, Me.TerminalIdLabel.Text, outputOrderNo)
-            Catch ex As Exception
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo("FL002扉台車番号解放処理でエラーが発生しました。",
+                'FL002扉台車番号解放処理
+                Try
+                    Lg.DeleteDoorMasterUpdateLocationNo(connection, Me.TerminalIdLabel.Text, outputOrderNo)
+                Catch ex As Exception
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo("FL002扉台車番号解放処理でエラーが発生しました。",
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    'エラーが発生した為、イベント処理を中断する
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        'エラーが発生した為、イベント処理を中断する
+                        MessageBox.Show(
                     "FL002扉台車番号解放処理でエラーが発生しました。",
                     "エラー",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = "FL002扉台車番号解放処理でエラーが発生しました。"
-                End If
-                Return False
-            End Try
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = "FL002扉台車番号解放処理でエラーが発生しました。"
+                    End If
+                    Return False
+                End Try
 
-            '---FL005出力処理---
-            Dim FL005rpt As New FL005
-            Try
-                'データ取得
-                'Dim FL005Ds = Lg.CreateFL005Dataset(connection, orderNoPrm)
-                Dim FL005Ds = Lg.CreateFL005Dataset(connectionPrint, orderNoPrm) '#12030対応
-                '出力対象が0件の場合、印刷処理を止める
-                If (FL005Ds.Tables("FL005Dt").Rows.Count > 0) Then
-                    'クリスタルレポートのデータソースにデータセット
-                    FL005rpt.SetDataSource(FL005Ds)
-                    ''出力先プリンタ名を指定
-                    'FL005rpt.PrintOptions.PrinterName = LabelPrinterName5
-                    ''クリスタルレポートをプリンタに出力する
-                    'FL005rpt.PrintToPrinter(1, False, 0, 0)
-
-
-                    '出力先プリンタ名を指定
-                    printerOptions.PrinterName = LabelPrinterName5
-
-                    'クリスタルレポートをプリンタに出力する
-                    FL005rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
+                '---FL005出力処理---
+                Dim FL005rpt As New FL005
+                Try
+                    'データ取得
+                    'Dim FL005Ds = Lg.CreateFL005Dataset(connection, orderNoPrm)
+                    Dim FL005Ds = Lg.CreateFL005Dataset(connectionPrint, orderNoPrm) '#12030対応
+                    '出力対象が0件の場合、印刷処理を止める
+                    If (FL005Ds.Tables("FL005Dt").Rows.Count > 0) Then
+                        'クリスタルレポートのデータソースにデータセット
+                        FL005rpt.SetDataSource(FL005Ds)
+                        ''出力先プリンタ名を指定
+                        'FL005rpt.PrintOptions.PrinterName = LabelPrinterName5
+                        ''クリスタルレポートをプリンタに出力する
+                        'FL005rpt.PrintToPrinter(1, False, 0, 0)
 
 
-                    '完了文言を設定
-                    completeMessage = "収納用出荷ラベル、収納寸法ラベル"
-                Else
-                    'FL005の件数が0件の場合は正常扱いとする
-                End If
-            Catch ex As Exception
-                LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル"),
+                        '出力先プリンタ名を指定
+                        printerOptions.PrinterName = LabelPrinterName5
+
+                        'クリスタルレポートをプリンタに出力する
+                        FL005rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
+
+
+                        '完了文言を設定
+                        completeMessage = "収納用出荷ラベル、収納寸法ラベル"
+                    Else
+                        'FL005の件数が0件の場合は正常扱いとする
+                    End If
+                Catch ex As Exception
+                    LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル"),
                                     ex,
                                     Me.[GetType]().Name)
 
-                '#12030対応
-                If hidoki_flag Then
-                    '非同期の場合は、メッセージボックスの表示は行わない
-                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル"),
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル"),
                                        Me.[GetType]().Name)
-                Else
-                    '同期の場合
-                    'エラーが発生した為、イベント処理を中断する
-                    MessageBox.Show(
+                    Else
+                        '同期の場合
+                        'エラーが発生した為、イベント処理を中断する
+                        MessageBox.Show(
                     String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル"),
                     "エラー",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error)
 
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル")
-                End If
-                Return False
-            Finally
-                FL005rpt.Close()
-                FL005rpt.Dispose()
-                GC.Collect()
-            End Try
-        End If
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL005_収納寸法ラベル")
+                    End If
+                    Return False
+                Finally
+                    FL005rpt.Close()
+                    FL005rpt.Dispose()
+                    GC.Collect()
+                End Try
+            End If
 
-        '工程マスタ.出力帳票=6（扉引出ピッキングリスト(ASM用）
-        If (masterValue.print_report_type.Equals("6")) Then
+            '工程マスタ.出力帳票=6（扉引出ピッキングリスト(ASM用）
+            If (masterValue.print_report_type.Equals("6")) Then
             '---FR003出力処理---
             Dim FR003rpt As New FR003
             Try
@@ -2361,6 +2393,223 @@ Public Class FS001_01Form
                 FL014rpt.Dispose()
                 GC.Collect()
             End Try
+        End If
+
+        '工程マスタ.出力帳票=10（部材Noラベルのみ）の場合
+        If (masterValue.print_report_type.Equals("10")) Then
+            '---FL004出力処理---
+            Dim FL004rpt As New FL004
+            Try
+                'データ取得
+                'Dim FL004Ds = Lg.CreateFL004Dataset(connection, outputOrderNo)
+                Dim FL004Ds = Lg.CreateFL004Dataset(connectionPrint, outputOrderNo) '#12030対応
+                '出力対象が0件の場合、印刷処理を止める
+                If (FL004Ds.Tables("FL004Dt").Rows.Count > 0) Then
+
+                    'sf_order_noからQRコードを取得できることを確認してから印刷処理に進む
+                    Dim dtRow As DataRow = FL004Ds.Tables("FL004Dt").Rows(0)
+                    Dim strOrdno As String = dtRow("sf_order_no") 'sf_order_no
+                    Dim qr_print_flag As Integer = dtRow("qr_print_flag")
+                    If qr_print_flag = 1 Then
+                        My.Computer.Network.DownloadFile("http://chart.apis.google.com/chart?chs=240x240&cht=qr&chl=https://www.kitchenhouse.jp/customer/qrlogin.php?user_id=" & strOrdno, ".\dummy.gif", "", "", False, 60000, True)
+                    End If
+
+                    'クリスタルレポートのデータソースにデータセット
+                    FL004rpt.SetDataSource(FL004Ds)
+                    '出力先プリンタ名を指定
+                    printerOptions.PrinterName = LabelPrinterName4
+                    'クリスタルレポートをプリンタに出力する
+                    FL004rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
+
+                    'FL004rpt.PrintOptions.PrinterName = LabelPrinterName4
+                    ''クリスタルレポートをプリンタに出力する
+                    'FL004rpt.PrintToPrinter(1, False, 0, 0)
+
+                    '完了文言を設定
+                    completeMessage = "出荷ラベル、製造Noラベル"
+                Else
+                    'FL004の件数が0件の場合は正常扱いとする
+                End If
+            Catch ex As Exception
+                LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL004_製造Noラベル"),
+                                    ex,
+                                    Me.[GetType]().Name)
+
+                '#12030対応
+                If hidoki_flag Then
+                    '非同期の場合は、メッセージボックスの表示は行わない
+                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL004_製造Noラベル"),
+                                       Me.[GetType]().Name)
+                Else
+                    '同期の場合
+                    'エラーが発生した為、イベント処理を中断する
+                    MessageBox.Show(
+                    String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL004_製造Noラベル"),
+                    "エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error)
+
+                    'メッセージを画面に出力する
+                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL004_製造Noラベル")
+                End If
+                Return False
+            Finally
+                FL004rpt.Close()
+                FL004rpt.Dispose()
+                GC.Collect()
+            End Try
+
+            'FL004扉台車番号解放処理
+            Try
+                Lg.DeleteDoorMasterUpdateLocationNo(connection, Me.TerminalIdLabel.Text, outputOrderNo)
+            Catch ex As Exception
+                '#12030対応
+                If hidoki_flag Then
+                    '非同期の場合は、メッセージボックスの表示は行わない
+                    LogCommon.LogInfo("FL004扉台車番号解放処理でエラーが発生しました。",
+                                       Me.[GetType]().Name)
+                Else
+                    '同期の場合
+                    'エラーが発生した為、イベント処理を中断する
+                    MessageBox.Show(
+                    "FL004扉台車番号解放処理でエラーが発生しました。",
+                    "エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error)
+
+                    'メッセージを画面に出力する
+                    Me.MessageLabel.Text = "FL004扉台車番号解放処理でエラーが発生しました。"
+                End If
+                Return False
+            End Try
+
+        End If
+
+        '工程マスタ.出力帳票=11（出荷ラベルのみ）の場合
+        If (masterValue.print_report_type.Equals("11")) Then
+            'WT工程かつオーダーがキャビネット部門の場合発行しない
+            If wtOyaOrderNoInfo.oya_bumon_code = "0014" And Me.OrderStatusLabel.Text.Substring(0, 2) = "WT" Then
+                '#12030対応
+                If hidoki_flag Then
+                    '非同期の場合は、メッセージボックスの表示は行わない
+                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00031")),
+                                       Me.[GetType]().Name)
+                Else
+                    '同期の場合
+                    MessageBox.Show(
+                            String.Format(Mc.Messages("FE00031")),
+                            "エラー",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+
+                    'メッセージを画面に出力する
+                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00031"))
+                End If
+                Return False
+            End If
+
+            '---FL001出力処理---
+            Dim FL001rpt As New FL001
+            Try
+                'データ取得
+                LogCommon.LogDebug(Now() + "Lg.CreateFL001Dataset Start")
+                'Dim FL001Ds = Lg.CreateFL001Dataset(connection, outputOrderNo, Me.ReprintCheckBox.CheckState, Me.KouteiIdLabel.Text, Me.TerminalIdLabel.Text)
+                Dim FL001Ds = Lg.CreateFL001Dataset(connectionPrint, outputOrderNo, Me.ReprintCheckBox.CheckState, Me.KouteiIdLabel.Text, Me.TerminalIdLabel.Text) '#12030対応
+                LogCommon.LogDebug(Now() + "Lg.CreateFL001Dataset End")
+                '出力対象が0件の場合、印刷処理を止める
+                If (FL001Ds.Tables("FL001Dt").Rows.Count > 0) Then
+                    'クリスタルレポートのデータソースにデータセット
+                    LogCommon.LogDebug(Now() + "FL001rpt.SetDataSource Start")
+                    FL001rpt.SetDataSource(FL001Ds)
+                    LogCommon.LogDebug(Now() + "FL001rpt.SetDataSource End")
+
+                    '出力先プリンタ名を指定
+                    LogCommon.LogDebug(Now() + "FL001rpt.PrintOptions.PrinterName Start")
+                    printerOptions.PrinterName = LabelPrinterName1
+                    'FL001rpt.PrintOptions.PrinterName = LabelPrinterName1
+                    LogCommon.LogDebug(Now() + "FL001rpt.PrintOptions.PrinterName End")
+
+                    'クリスタルレポートをプリンタに出力する
+                    LogCommon.LogDebug(Now() + "FL001rpt.PrintToPrinter Start")
+                    FL001rpt.ReportClientDocument.PrintOutputController.PrintReport(printerOptions)
+                    'FL001rpt.PrintToPrinter(1, False, 0, 0)
+                    LogCommon.LogDebug(Now() + "FL001rpt.PrintToPrinter End")
+
+                    '完了文言を設定
+                    completeMessage = "出荷ラベル"
+
+                Else
+                    '#12030対応
+                    If hidoki_flag Then
+                        '非同期の場合は、メッセージボックスの表示は行わない
+                        LogCommon.LogInfo(String.Format(Mc.Messages("FE00015")),
+                                       Me.[GetType]().Name)
+                    Else
+                        '同期の場合
+                        MessageBox.Show(
+                            String.Format(Mc.Messages("FE00015")),
+                            "エラー",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+
+                        'メッセージを画面に出力する
+                        Me.MessageLabel.Text = String.Format(Mc.Messages("FE00015"))
+                    End If
+                    Return False
+                End If
+            Catch ex As Exception
+                LogCommon.LogError(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL001_出荷ラベル"),
+                                    ex,
+                                    Me.[GetType]().Name)
+
+                '#12030対応
+                If hidoki_flag Then
+                    '非同期の場合は、メッセージボックスの表示は行わない
+                    LogCommon.LogInfo(String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL001_出荷ラベル"),
+                                       Me.[GetType]().Name)
+                Else
+                    '同期の場合
+                    'エラーが発生した為、イベント処理を中断する
+                    MessageBox.Show(
+                    String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL001_出荷ラベル"),
+                    "エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error)
+
+                    'メッセージを画面に出力する
+                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), outputOrderNo & "のFL001_出荷ラベル")
+                End If
+                Return False
+            Finally
+                FL001rpt.Close()
+                FL001rpt.Dispose()
+                GC.Collect()
+            End Try
+
+            'FL004扉台車番号解放処理
+            Try
+                Lg.DeleteDoorMasterUpdateLocationNo(connection, Me.TerminalIdLabel.Text, outputOrderNo)
+            Catch ex As Exception
+                '#12030対応
+                If hidoki_flag Then
+                    '非同期の場合は、メッセージボックスの表示は行わない
+                    LogCommon.LogInfo("FL004扉台車番号解放処理でエラーが発生しました。",
+                                       Me.[GetType]().Name)
+                Else
+                    '同期の場合
+                    'エラーが発生した為、イベント処理を中断する
+                    MessageBox.Show(
+                    "FL004扉台車番号解放処理でエラーが発生しました。",
+                    "エラー",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error)
+
+                    'メッセージを画面に出力する
+                    Me.MessageLabel.Text = "FL004扉台車番号解放処理でエラーが発生しました。"
+                End If
+                Return False
+            End Try
+
         End If
 
         '工程マスタ.部材Noラベルフラグ1の場合は部材Noラベル出力
@@ -3075,6 +3324,23 @@ Public Class FS001_01Form
 
         End Try
     End Sub
+
+    ''' <summary>
+    ''' データテーブルの重複削除
+    ''' </summary>
+    ''' <param name="dt">対象のデータテーブル</param>
+    ''' <param name="col">重複削除対象カラム</param>
+    ''' <returns></returns>
+    Private Function DistinctTransactionLog(ByVal dt As DataTable, ByVal col As String) As DataTable
+
+        ' DataViewへいったん格納
+        Dim dvDist As DataView = New DataView(dt)
+        ' dataviewをテーブルに変換することで重複削除
+        Dim dtDist As DataTable = dvDist.ToTable(True, col)
+
+        Return dtDist
+    End Function
+
     '処理件数の更新デリゲート宣言 #12030 2022.11.18
     Private Delegate Sub SetShoriNumDelegate(ByVal shoriNum As Integer)
 End Class

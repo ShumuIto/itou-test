@@ -20,6 +20,11 @@ Public Class FS004_01Form
     Dim backMenuFlg As Boolean
 
 #End Region
+#Region "他画面(メニュー以外)からの呼び出し対応"
+    Public Referrer As String     '参照元画面ID
+    Public salesOrderNo As String '検索を行う受注番号
+    Public sfOrderNo As String    '検索を行う注文番号
+#End Region
 
     ''' <summary>
     ''' 画面読み込み時の処理（初期表示）
@@ -153,6 +158,25 @@ Public Class FS004_01Form
         Me.DataGridView1.AllowUserToResizeColumns = False
         '行の幅の変更不可
         Me.DataGridView1.AllowUserToResizeRows = False
+
+        '↓他画面(メニュー以外)からの呼び出し対応
+        If Not (Referrer Is Nothing) Then
+            Select Case Referrer
+                Case "FS019"
+                    '配車処理画面から渡された注文番号をセットする
+                    Me.TyuumonNoTextBox.Text = sfOrderNo
+                Case "FS023"
+                    '出荷積込チェック画面から渡された受注番号をセットする
+                    Me.SalesOrderNoTextBox.Text = salesOrderNo
+            End Select
+            '終了時メニューへ戻らない
+            backMenuFlg = True
+            'メニューへ戻るボタンのキャプション書き換え
+            Me.MenuButton.Text = "閉じる"
+            '検索処理を行う
+            Me.SearchButton.PerformClick()
+        End If
+        '↑他画面(メニュー以外)からの呼び出し対応
 
         '---レコード件数を更新する---
         Me.RecordCountLabel.Text = CreateCountRecords()

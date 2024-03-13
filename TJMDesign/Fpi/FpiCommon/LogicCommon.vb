@@ -488,4 +488,116 @@ Public Class LogicCommon
         Return ds
 
     End Function
+
+    ''' <summary>
+    ''' 原板出庫ブック単位通知メールを送信する
+    ''' </summary>
+    Public Shared Async Sub SendMail(ByVal maileinfo As LogicCommon.MailMessageInfo)
+
+        Try
+            'メールタイトルa
+            Dim Subject As String = maileinfo.Subject
+            'メール本文
+            Dim BodyText As String = maileinfo.BodyText
+
+            '送信者の名前
+            Dim From_Name As String = "FPIシステム"
+            '送信者のメールアドレス
+            Dim From_Address As String = "fsqladmin@tjmdesign.com"
+            '宛先の名前
+            Dim To_Name As String = "担当者"
+            '宛先のメールアドレス
+            'Dim To_Address As String = ermlTo_Address
+            'SMTP サーバー
+            Dim SmtpServer As String = "172.16.134.230"
+            'ポート
+            Dim Port As Integer = 25
+            'サーバー認証ユーザー名
+            Dim Auth_Username As String = ""
+            'サーバー認証パスワード
+            Dim Auth_Password As String = ""
+
+            Dim oMsg = New MimeKit.MimeMessage
+            '送信者
+            oMsg.From.Add(New MimeKit.MailboxAddress(From_Name, From_Address))
+            '宛先
+            ''oMsg.To.Add(New MimeKit.MailboxAddress(To_Name, To_Address))
+
+            '宛先とCC アドレスの設定があればAddする
+            For Each fromAddress As String In maileinfo.ToAddressList
+                oMsg.To.Add(New MimeKit.MailboxAddress(To_Name, fromAddress))
+            Next
+            For Each ccAddress As String In maileinfo.CcAddressList
+                oMsg.Cc.Add(New MimeKit.MailboxAddress("", ccAddress))
+            Next
+            'oMsg.To.Add(New MimeKit.MailboxAddress(To_Name, "kitagawah@tjmdesign.com"))
+            'oMsg.Cc.Add(New MimeKit.MailboxAddress("", "tamurak@tjmdesign.com"))
+            'oMsg.Cc.Add(New MimeKit.MailboxAddress("", "kitagawah@tjmdesign.com"))
+
+            'タイトル
+            oMsg.Subject = Subject
+            '本文
+            Dim multipart = New MimeKit.Multipart("mixed")
+            Dim oTextPart = New MimeKit.TextPart(MimeKit.Text.TextFormat.Text)
+            multipart.Add(oTextPart)
+            For Each filePath As String In maileinfo.PdfFilePathList
+                Dim attachment = New MimeKit.MimePart("application", "pdf")
+                attachment.Content = New MimeKit.MimeContent(System.IO.File.OpenRead(filePath))
+                attachment.ContentDisposition = New MimeKit.ContentDisposition()
+                attachment.ContentTransferEncoding = MimeKit.ContentEncoding.Base64
+                attachment.FileName = System.IO.Path.GetFileName(filePath)
+
+                multipart.Add(attachment)
+            Next
+
+            oTextPart.Text = BodyText
+            oMsg.Body = multipart
+
+            Using oClient = New MailKit.Net.Smtp.SmtpClient()
+                Try
+                    Await oClient.ConnectAsync(SmtpServer, Port, MailKit.Security.SecureSocketOptions.None) '接続
+                    If Auth_Username <> "" And Auth_Password <> "" Then
+                        Await oClient.AuthenticateAsync(Auth_Username, Auth_Password) '認証
+                    End If
+
+                    Await oClient.SendAsync(oMsg) '送信
+                    Await oClient.DisconnectAsync(True) '切断
+                Catch ex As Exception
+                    Throw New Exception(ex.Message & vbCrLf & vbCrLf & "メールの送信が失敗しました。")
+                End Try
+            End Using
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+
+    Public Class MailMessageInfo
+        ''' <summary>
+        ''' 件名
+        ''' </summary>
+        Public Subject As String
+
+        ''' <summary>
+        ''' メール本文
+        ''' </summary>
+        Public BodyText As String
+
+        ''' <summary>
+        ''' TO
+        ''' </summary>
+        Public ToAddressList As List(Of String)
+
+        ''' <summary>
+        ''' CC
+        ''' </summary>
+        Public CcAddressList As List(Of String)
+
+        ''' <summary>
+        ''' PDFファイルパス
+        ''' </summary>
+        Public PdfFilePathList As List(Of String)
+
+    End Class
+
 End Class

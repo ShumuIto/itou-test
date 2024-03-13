@@ -225,55 +225,6 @@ Public Class FS011_01Form
                     Exit Sub
                 End Try
 
-                '---FR006出力処理---
-                Try
-                    Dim FR006rpt As New FR006
-                    'データ取得
-                    Dim FR006Ds = Lg.CreateFR006Dataset(connection, ds.Tables(0), selOutputComboBoxRow("ID"))
-                    '出力対象が0件の場合、印刷処理を止める
-                    If (FR006Ds.Tables("FR006Dt").Rows.Count > 0) Then
-                        'クリスタルレポートのデータソースにデータセット
-                        FR006rpt.SetDataSource(FR006Ds)
-                        '出力先プリンタ名を指定
-                        FR006rpt.PrintOptions.PrinterName = A4PrinterName
-                        'クリスタルレポートをプリンタに出力する
-                        FR006rpt.PrintToPrinter(1, False, 0, 0)
-                    Else
-                        MessageBox.Show(
-                            String.Format(Mc.Messages("FI00009"), "FR006_品揃え部品出庫リスト発行指示書"),
-                            "情報",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information)
-
-                        'メッセージを画面に出力する
-                        Me.MessageLabel.Text = String.Format(Mc.Messages("FI00009"), "FR006_品揃え部品出庫リスト発行指示書")
-
-                        'カーソルを通常状態とする
-                        Cursor.Current = Cursors.Default
-
-                        '戻り値が0件の為、処理を中断する
-                        'Exit Sub
-                    End If
-                Catch ex As Exception
-                    LogCommon.LogError(String.Format(Mc.Messages("FE00029"), "FR006_品揃え部品出庫リスト発行指示書"),
-                                       ex,
-                                       Me.[GetType]().Name)
-                    MessageBox.Show(
-                            String.Format(Mc.Messages("FE00029"), "FR006_品揃え部品出庫リスト発行指示書"),
-                            "エラー",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error)
-
-                    'メッセージを画面に出力する
-                    Me.MessageLabel.Text = String.Format(Mc.Messages("FE00029"), "FR006_品揃え部品出庫リスト発行指示書")
-
-                    'カーソルを通常状態とする
-                    Cursor.Current = Cursors.Default
-
-                    'エラーが発生した為、イベント処理を中断する
-                    Exit Sub
-                End Try
-
                 'カーソルを待機状態とする
                 Cursor.Current = Cursors.WaitCursor
 

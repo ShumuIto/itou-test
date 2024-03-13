@@ -534,8 +534,7 @@ Public Class FpiMenu
         f.ShowDialog()
         Me.Show() '遷移先から戻った時にメニューを表示
     End Sub
-
-    Private Sub FS031_02Button_Click(sender As Object, e As EventArgs) Handles FS031_02Button.Click
+Private Sub FS031_02Button_Click(sender As Object, e As EventArgs) Handles FS031_02Button.Click
         'インスタンスを作成する
         Dim f As New FS031_02Form()
 
@@ -595,6 +594,24 @@ Public Class FpiMenu
         'インスタンスを作成する
         Dim f As New FS031_04Form()
 
+        '遷移先にログイン情報を引き渡し
+        f.TerminalIdLabel.Text = Me.TerminalIdLabel.Text
+        f.KouteiIdLabel.Text = Me.KouteiIdLabel.Text
+        f.AuthorityCodeLabel.Text = Me.AuthorityCodeLabel.Text
+        f.ListPrinterNameLabel.Text = Me.ListPrinterNameLabel.Text
+        f.LabelPrinterNameLabel1.Text = Me.LabelPrinterNameLabel1.Text
+        f.LabelPrinterNameLabel2.Text = Me.LabelPrinterNameLabel2.Text
+        f.LabelPrinterNameLabel3.Text = Me.LabelPrinterNameLabel3.Text
+        f.LabelPrinterNameLabel4.Text = Me.LabelPrinterNameLabel4.Text
+        f.LabelPrinterNameLabel5.Text = Me.LabelPrinterNameLabel5.Text
+        Me.Hide() '遷移後にメニューを非表示
+        f.ShowDialog()
+        Me.Show() '遷移先から戻った時にメニューを表示
+    End Sub '遷移先から戻った時にメニューを表示
+    
+     Private Sub FS023_01Button_Click(sender As Object, e As EventArgs) Handles FS023_01Button.Click
+        'インスタンスを作成する
+        Dim f As New FS023_01Form()
         '遷移先にログイン情報を引き渡し
         f.TerminalIdLabel.Text = Me.TerminalIdLabel.Text
         f.KouteiIdLabel.Text = Me.KouteiIdLabel.Text

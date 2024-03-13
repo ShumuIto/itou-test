@@ -653,6 +653,12 @@ Public Class FS001_01Logic
             'connection.Close() #12030対応
         End Try
 
+        '印字対象件数を確認する
+        If rpDataset.Tables("FL006Dt").Rows.Count > 0 Then
+            'バーコード用チェックデジット更新
+            Lc.AddCheckDigit(rpDataset, "FL006Dt", "order_no", "order_no_cd")
+        End If
+
         '正常終了した場合は、Form処理にデータセットを返す
         Return rpDataset
 

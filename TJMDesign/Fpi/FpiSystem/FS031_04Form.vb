@@ -484,6 +484,22 @@ Public Class FS031_04Form
             Dim nouhinDate As String = Me.NouhinDateTimePicker.Value.ToShortDateString().Replace("/", "")
             Dim nouhinCycle As String = Me.NouhinCycleComboBox.Text
 
+            'メール情報
+            Dim maileinfo As LogicCommon.MailMessageInfo = New LogicCommon.MailMessageInfo
+            maileinfo.ToAddressList = New List(Of String)
+            maileinfo.CcAddressList = New List(Of String)
+            '添付ファイル
+            maileinfo.PdfFilePathList = New List(Of String)
+            maileinfo.Subject = "原板ブックPDF"
+            maileinfo.BodyText = "原板ブックPDFを送信します"
+
+            '宛先設定
+            maileinfo.ToAddressList.Add("hanazawaunyusoko@if-n.ne.jp")
+            maileinfo.CcAddressList.Add("infkoubai@tjmdesign.com")
+            maileinfo.CcAddressList.Add("fujiokakounaibutsuryu@tjmdesign.com")
+            maileinfo.CcAddressList.Add("kitagawah@tjmdesign.com")
+            maileinfo.CcAddressList.Add("tamurak@tjmdesign.com")
+
             '出庫依頼一覧
             Dim FR031rpt As New FR031()
             'データ取得
@@ -493,6 +509,8 @@ Public Class FS031_04Form
                 FR031rpt.SetDataSource(FR031Ds)
                 Dim fileOption = New CrystalDecisions.Shared.DiskFileDestinationOptions()
                 fileOption.DiskFileName = outputPath & "原板出庫依頼一覧_" & nouhinDate & "_" & nouhinCycle & ".PDF"
+                maileinfo.PdfFilePathList.Add(fileOption.DiskFileName)
+
                 Dim optionc As CrystalDecisions.Shared.ExportOptions
                 optionc = FR031rpt.ExportOptions
                 optionc.ExportDestinationType = CrystalDecisions.Shared.ExportDestinationType.DiskFile
@@ -513,11 +531,13 @@ Public Class FS031_04Form
             Dim FR032rpt As New FR032()
             'データ取得
             Dim FR032Ds As FR032Ds = Lg.CreateFR032Dataset(connection, nouhinDate, nouhinCycle)
+
             '出力対象が0件の場合、印刷処理を止める
             If 0 < FR032Ds.Tables("FR032Dt").Rows.Count Then
                 FR032rpt.SetDataSource(FR032Ds)
                 Dim fileOption = New CrystalDecisions.Shared.DiskFileDestinationOptions()
                 fileOption.DiskFileName = outputPath & "原板現品票_" & nouhinDate & "_" & nouhinCycle & ".PDF"
+                maileinfo.PdfFilePathList.Add(fileOption.DiskFileName)
                 Dim optionc As CrystalDecisions.Shared.ExportOptions
                 optionc = FR032rpt.ExportOptions
                 optionc.ExportDestinationType = CrystalDecisions.Shared.ExportDestinationType.DiskFile
@@ -533,6 +553,11 @@ Public Class FS031_04Form
                 'メッセージを画面に出力する
                 Me.MessageLabel.Text = String.Format(Mc.Messages("FI00009"), "FR032_現品票")
             End If
+
+
+
+            'メール送信
+            LogicCommon.SendMail(maileinfo)
 
         Catch ex As Exception
             Lg.RollbackTran(connection)

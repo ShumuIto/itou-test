@@ -123,7 +123,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FL015.vb">
+<Compile Include="FL015.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>FL015.rpt</DependentUpon>
@@ -227,6 +227,38 @@
     </Compile>
     <Compile Include="FS031_04Logic.vb" />
     <Compile Include="FS031_04Sql.vb" />
+    <Compile Include="FS023_01Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS023_01Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS023_01Form.Designer.vb">
+      <DependentUpon>FS023_01Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS023_01Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS023_01Logic.vb" />
+    <Compile Include="FS023_01Sql.vb" />
+    <Compile Include="FS023_02Ds.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FS023_02Ds.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FS023_02Form.Designer.vb">
+      <DependentUpon>FS023_02Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS023_02Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FS023_02Logic.vb" />
+    <Compile Include="FS023_02Sql.vb" />
+    <Compile Include="FS023_02InputQty.Designer.vb">
+      <DependentUpon>FS023_02InputQty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FS023_02InputQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FS032_01Sql.vb" />
     <Compile Include="FS032_01Logic.vb" />
     <Compile Include="FC999_99Form.Designer.vb">
@@ -1386,6 +1418,12 @@
     <EmbeddedResource Include="FS021_03Form.resx">
       <DependentUpon>FS021_03Form.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FS023_01Form.resx">
+      <DependentUpon>FS023_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS023_02Form.resx">
+      <DependentUpon>FS023_02Form.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FS024_01Form.resx">
       <DependentUpon>FS024_01Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -1418,6 +1456,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FS035_01Form.resx">
       <DependentUpon>FS035_01Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FS023_02InputQty.resx">
+      <DependentUpon>FS023_02InputQty.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FS999_01Form.resx">
       <DependentUpon>FS999_01Form.vb</DependentUpon>
@@ -2091,6 +2132,28 @@
     </None>
     <None Include="FS021_03Ds.xss">
       <DependentUpon>FS021_03Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS023_01Ds.xsc">
+      <DependentUpon>FS023_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS023_01Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS023_01Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS023_01Ds.xss">
+      <DependentUpon>FS023_01Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS023_02Ds.xsc">
+      <DependentUpon>FS023_02Ds.xsd</DependentUpon>
+    </None>
+    <None Include="FS023_02Ds.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FS023_02Ds.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FS023_02Ds.xss">
+      <DependentUpon>FS023_02Ds.xsd</DependentUpon>
     </None>
     <None Include="FS026_01Ds.xsc">
       <DependentUpon>FS026_01Ds.xsd</DependentUpon>

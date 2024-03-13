@@ -53,6 +53,9 @@ Partial Class FpiMenu
         Me.FS024_01Label_F = New MetroFramework.Controls.MetroLabel()
         Me.FS024_01Label_C = New MetroFramework.Controls.MetroLabel()
         Me.TabPage_Butu = New MetroFramework.Controls.MetroTabPage()
+        Me.FS023_01Label_F = New MetroFramework.Controls.MetroLabel()
+        Me.FS023_01Label_C = New MetroFramework.Controls.MetroLabel()
+        Me.FS023_01Button = New MetroFramework.Controls.MetroTile()
         Me.FS010_01Label_F = New MetroFramework.Controls.MetroLabel()
         Me.FS009_01Label_F = New MetroFramework.Controls.MetroLabel()
         Me.FS010_01Label_C = New MetroFramework.Controls.MetroLabel()
@@ -497,6 +500,9 @@ Partial Class FpiMenu
         '
         'TabPage_Butu
         '
+        Me.TabPage_Butu.Controls.Add(Me.FS023_01Label_F)
+        Me.TabPage_Butu.Controls.Add(Me.FS023_01Label_C)
+        Me.TabPage_Butu.Controls.Add(Me.FS023_01Button)
         Me.TabPage_Butu.Controls.Add(Me.FS010_01Label_F)
         Me.TabPage_Butu.Controls.Add(Me.FS009_01Label_F)
         Me.TabPage_Butu.Controls.Add(Me.FS010_01Label_C)
@@ -517,6 +523,40 @@ Partial Class FpiMenu
         Me.TabPage_Butu.VerticalScrollbarBarColor = True
         Me.TabPage_Butu.VerticalScrollbarHighlightOnWheel = False
         Me.TabPage_Butu.VerticalScrollbarSize = 10
+        '
+        'FS023_01Label_F
+        '
+        Me.FS023_01Label_F.AutoSize = True
+        Me.FS023_01Label_F.ForeColor = System.Drawing.Color.LightGray
+        Me.FS023_01Label_F.Location = New System.Drawing.Point(493, 294)
+        Me.FS023_01Label_F.Name = "FS023_01Label_F"
+        Me.FS023_01Label_F.Size = New System.Drawing.Size(44, 19)
+        Me.FS023_01Label_F.TabIndex = 23
+        Me.FS023_01Label_F.Text = "FS023"
+        '
+        'FS023_01Label_C
+        '
+        Me.FS023_01Label_C.AutoSize = True
+        Me.FS023_01Label_C.FontSize = MetroFramework.MetroLabelSize.Tall
+        Me.FS023_01Label_C.Location = New System.Drawing.Point(493, 322)
+        Me.FS023_01Label_C.Name = "FS023_01Label_C"
+        Me.FS023_01Label_C.Size = New System.Drawing.Size(188, 25)
+        Me.FS023_01Label_C.TabIndex = 22
+        Me.FS023_01Label_C.Text = "出荷積み込みのチェック"
+        '
+        'FS023_01Button
+        '
+        Me.FS023_01Button.ActiveControl = Nothing
+        Me.FS023_01Button.Location = New System.Drawing.Point(3, 294)
+        Me.FS023_01Button.Name = "FS023_01Button"
+        Me.FS023_01Button.Size = New System.Drawing.Size(484, 69)
+        Me.FS023_01Button.TabIndex = 21
+        Me.FS023_01Button.Text = "出荷積み込みチェックメニュー"
+        Me.FS023_01Button.TileImage = Global.TJMDesign.Fpi.Fpi.My.Resources.Resources.トラックのフリーアイコン
+        Me.FS023_01Button.TileImageAlign = System.Drawing.ContentAlignment.TopRight
+        Me.FS023_01Button.TileTextFontSize = MetroFramework.MetroTileTextSize.Tall
+        Me.FS023_01Button.UseSelectable = True
+        Me.FS023_01Button.UseTileImage = True
         '
         'FS010_01Label_F
         '
@@ -1442,4 +1482,7 @@ Partial Class FpiMenu
     Friend WithEvents FS031_04Label_F As MetroFramework.Controls.MetroLabel
     Friend WithEvents FS031_04Label_C As MetroFramework.Controls.MetroLabel
     Friend WithEvents FS031_04Button As MetroFramework.Controls.MetroTile
+    Friend WithEvents FS023_01Label_F As MetroFramework.Controls.MetroLabel
+    Friend WithEvents FS023_01Label_C As MetroFramework.Controls.MetroLabel
+    Friend WithEvents FS023_01Button As MetroFramework.Controls.MetroTile
 End Class

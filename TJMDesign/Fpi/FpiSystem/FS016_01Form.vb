@@ -374,6 +374,10 @@ Public Class FS016_01Form
                         'FR027の出力対象がある場合、
                         If (cntFR027Ds.Tables("FR027Dt").Rows.Count > 0) Then
                             QRPrintFlg = True
+                            '暫定対応　QRコード取得API向き先変更※向き先を変えても表示されないため、一旦DLしてからファイルパスにて表示
+                            Dim strOrdno As String
+                            strOrdno = cntFR027Ds.Tables("FR027Dt").Rows(0)("sf_order_no")
+                            My.Computer.Network.DownloadFile("https://image-charts.com/chart?chs=150x150&cht=qr&chl=https://www.kitchenhouse.jp/customer/qrlogin.php?user_id=" & strOrdno, "C:\FPI\FR027temp_" & strOrdno & ".png", "", "", False, 60000, True)
                         End If
 
                         'データ取得

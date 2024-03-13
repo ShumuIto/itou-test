@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FS023_01Ds" targetNamespace="http://tempuri.org/FS023_01Ds.xsd" xmlns:mstns="http://tempuri.org/FS023_01Ds.xsd" xmlns="http://tempuri.org/FS023_01Ds.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FS023_01Ds" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="FS023_01Ds" msprop:Generator_UserDSName="FS023_01Ds">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="FS023_01Dt" msprop:Generator_TableClassName="FS023_01DtDataTable" msprop:Generator_TableVarName="tableFS023_01Dt" msprop:Generator_TablePropName="FS023_01Dt" msprop:Generator_RowDeletingName="FS023_01DtRowDeleting" msprop:Generator_RowChangingName="FS023_01DtRowChanging" msprop:Generator_RowEvHandlerName="FS023_01DtRowChangeEventHandler" msprop:Generator_RowDeletedName="FS023_01DtRowDeleted" msprop:Generator_UserTableName="FS023_01Dt" msprop:Generator_RowChangedName="FS023_01DtRowChanged" msprop:Generator_RowEvArgName="FS023_01DtRowChangeEvent" msprop:Generator_RowClassName="FS023_01DtRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="haisha_no" msprop:Generator_ColumnVarNameInTable="columnhaisha_no" msprop:Generator_ColumnPropNameInRow="haisha_no" msprop:Generator_ColumnPropNameInTable="haisha_noColumn" msprop:Generator_UserColumnName="haisha_no" type="xs:string" minOccurs="0" />
+              <xs:element name="unsou_kaisha_name" msprop:Generator_ColumnVarNameInTable="columnunsou_kaisha_name" msprop:Generator_ColumnPropNameInRow="unsou_kaisha_name" msprop:Generator_ColumnPropNameInTable="unsou_kaisha_nameColumn" msprop:Generator_UserColumnName="unsou_kaisha_name" type="xs:string" minOccurs="0" />
+              <xs:element name="truck_class" msprop:Generator_ColumnVarNameInTable="columntruck_class" msprop:Generator_ColumnPropNameInRow="truck_class" msprop:Generator_ColumnPropNameInTable="truck_classColumn" msprop:Generator_UserColumnName="truck_class" type="xs:string" minOccurs="0" />
+              <xs:element name="name" msprop:Generator_ColumnVarNameInTable="columnname" msprop:Generator_ColumnPropNameInRow="name" msprop:Generator_ColumnPropNameInTable="nameColumn" msprop:Generator_UserColumnName="name" type="xs:string" minOccurs="0" />
+              <xs:element name="haisha_info" msprop:Generator_ColumnVarNameInTable="columnhaisha_info" msprop:Generator_ColumnPropNameInRow="haisha_info" msprop:Generator_ColumnPropNameInTable="haisha_infoColumn" msprop:Generator_UserColumnName="haisha_info" type="xs:string" minOccurs="0" />
+              <xs:element name="st" msprop:Generator_ColumnVarNameInTable="columnst" msprop:Generator_ColumnPropNameInRow="st" msprop:Generator_ColumnPropNameInTable="stColumn" msprop:Generator_UserColumnName="st" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

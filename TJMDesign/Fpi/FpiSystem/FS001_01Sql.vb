@@ -47,7 +47,7 @@
         Dim query As New System.Text.StringBuilder()
         With query
             .AppendLine("SELECT")
-            .AppendLine("  terminal_id,field_name,field_value ")
+            .AppendLine("  terminal_id,field_name,field_value,key_value ")
             .AppendLine("FROM t_user_transaction_log")
             .AppendLine("WHERE terminal_id = @REPLACE0")
             .AppendLine("AND field_name = 'order_status'")
@@ -307,6 +307,7 @@
 
     ''' <summary>
     ''' FL001用クエリ生成メソッド
+    ''' #12644対応 2023/11/22 田尻 mokume_houkouの取得をt_seizo_orderからt_sales_order_meisaiに変更　
     ''' </summary>
     ''' 
     ''' <returns>Text.StringBuilder</returns>
@@ -346,8 +347,8 @@
             .AppendLine("   END as sunpou,")
             .AppendLine("                         --16_受注残データ明細.Ｈ寸法 + ""X"" + 受注残データ明細.Ｗ寸法")
             .AppendLine("  CASE WHEN mlc.mokume_flag = '1' THEN")
-            .AppendLine("    CASE WHEN tso.mokume_houkou = '0' THEN 'ﾓｸﾒ'")
-            .AppendLine("    WHEN tso.mokume_houkou = '1' THEN")
+            .AppendLine("    CASE WHEN tsom.mokume_houkou = '0' THEN 'ﾓｸﾒ'")         '2023/11/22 田尻 tsoからtsomへ変更
+            .AppendLine("    WHEN tsom.mokume_houkou = '1' THEN")                    '2023/11/22 田尻 tsoからtsomへ変更
             .AppendLine("      CASE WHEN CHARINDEX('.',SUBSTRING(CONVERT(varchar,tsom.h_sunpou),1,LEN(tsom.h_sunpou))) > 0 THEN")
             .AppendLine("        SPACE(FLOOR((LEN(tsom.h_sunpou)-1)*1.75) + 4) + 'ﾓｸﾒ'")
             .AppendLine("      ELSE")
@@ -356,7 +357,16 @@
             .AppendLine("  ELSE '' END AS mokume_houkou, --17_製造オーダー.木目方向")
             .AppendLine("  --18はイメージ図にはあるが除外っぽい")
             .AppendLine("  tsoh.line_code,        --19_受注残データ見出し.ライン")
-            .AppendLine("  mlc.line_color_name,   --20_ラインカラーマスタ.ラインカラー名称No")
+            '.AppendLine("  mlc.line_color_name,   --20_ラインカラーマスタ.ラインカラー名称No")
+            .AppendLine("Case when tso.bumon_code = '0035' then")
+            .AppendLine("(select top (1) mso.color_name from t_worktop_info_ko wik ")
+            .AppendLine("INNER Join t_seizo_order tso_wt on wik.order_no =  tso_wt.order_no")
+            .AppendLine(" INNER Join [m_shiage_color] mso on wik.omote_color = mso.color_no")
+            .AppendLine("where tso_wt.oya_order_no = tso.order_no And tso_wt.bumon_code in ('3501','3502','3503','3504','3507','3508','3509','3510','3511') -- 天板のみ")
+            .AppendLine(")")
+            .AppendLine("           Else")
+            .AppendLine(" mlc.line_color_name")
+            .AppendLine("End As line_color_name,")
             .AppendLine("    CASE")
             .AppendLine("    WHEN tso.ek_no = '' THEN")
             .AppendLine("    '' ")

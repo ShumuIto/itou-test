@@ -229,9 +229,11 @@ Public Class FS020_01Form
         Dim rowCount As Integer = 0
         Dim firstRow As Boolean = True '先頭行
         Dim dir As New System.IO.DirectoryInfo(TenbanZumenPDFPath)
+        Dim dir_ek As New System.IO.DirectoryInfo(TenbanZumenPDFPath & "使い回しEK\")
         Dim fileListA As IEnumerable(Of System.IO.FileInfo) = Nothing
         Dim fileListWork As IEnumerable(Of System.IO.FileInfo) = Nothing
         Dim fileListB As IEnumerable(Of System.IO.FileInfo) = Nothing
+        Dim fileListEK As IEnumerable(Of System.IO.FileInfo) = Nothing
         Dim tmpCursor As Cursor
         tmpCursor = Cursor.Current
         Cursor.Current = Cursors.WaitCursor
@@ -276,15 +278,44 @@ Public Class FS020_01Form
                 Next
             End If
 
+            '---'EKのPDFファイルを取得---
+            If rowCount = 0 Then
+                fileListEK = dir_ek.EnumerateFiles(row("ek_no") & "*.pdf", System.IO.SearchOption.TopDirectoryOnly)
+            Else
+                fileListWork = dir_ek.EnumerateFiles(row("ek_no") & "*.pdf", System.IO.SearchOption.TopDirectoryOnly)
+                For Each f As System.IO.FileInfo In fileListWork
+                    fileListEK = fileListEK.Append(f).ToList()
+                Next
+            End If
+
             rowCount = rowCount + 1
 
         Next
 
         'PDFファイル検索数をチェック
         If fileListA Is Nothing And fileListB Is Nothing Then
-            'fileListAもfileListBも無い場合何もしない
-            'メッセージを画面に出力する
-            Me.MessageLabel.Text = "入力したオーダーの対象ファイルが存在しません。"
+            'fileListAもfileListBも無い場合EK検索何もしない
+            If fileListEK.Count = 0 Then
+                'メッセージを画面に出力する
+                Me.MessageLabel.Text = "入力したオーダーの対象ファイルが存在しません。"
+            ElseIf fileListEK.Count = 1 Then
+                'fileListBが1件の場合、PDF出力する
+                'PDF出力
+                viewPdf(fileListEK(0).FullName)
+
+                DataGridView1.Rows.Add()
+                Me.DataGridView1.Rows(0).Cells(0).Value = fileListEK(0).FullName
+            Else
+                'fileListBが複数件存在する場合、fileListBをDataGridViewに設定
+                Dim i = 0
+                For Each f As System.IO.FileInfo In fileListEK
+                    DataGridView1.Rows.Add()
+                    Me.DataGridView1.Rows(i).Cells(0).Value = f.FullName
+                    i = i + 1
+                Next
+
+            End If
+
         Else
 
             If fileListA.Count = 0 Then
@@ -301,7 +332,7 @@ Public Class FS020_01Form
                         Me.DataGridView1.Rows(i).Cells(0).Value = f.FullName
                         i = i + 1
                     Next
-                ElseIf fileListB Is Nothing Then
+                ElseIf fileListB.Count = 0 Then
                     'fileListBが0件の場合、fileListAをDataGridViewに設定
                     Dim i = 0
                     For Each f As System.IO.FileInfo In fileListA

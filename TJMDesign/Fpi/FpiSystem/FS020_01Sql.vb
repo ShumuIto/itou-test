@@ -10,6 +10,7 @@
             .AppendLine("  h.sales_order_no ")
             .AppendLine(" ,h.sf_order_no ")
             .AppendLine(" ,m.order_item_code ")
+            .AppendLine(" ,s.ek_no ")
             .AppendLine("FROM t_seizo_order s")
             .AppendLine("INNER JOIN t_sales_order_header h")
             .AppendLine("  ON s.sales_order_no = h.sales_order_no")

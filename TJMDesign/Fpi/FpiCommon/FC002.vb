@@ -15,7 +15,7 @@ Public Class FC002
     ''' <param name="orderStatus">オーダー状況ステータス"20":印刷完了, "40":完了</param>
     ''' <param name="oyaOrderStatus">親オーダー状況ステータス"20":印刷完了, "40":完了</param>
     ''' <param name="outputTarget">出力対象オーダー</param>
-    ''' <param name="outputTarget">AS更新フラグ（TrueならASを更新）</param>
+    ''' <param name="asUpdateFlag">AS更新フラグ（TrueならASを更新）</param>
     ''' <returns name="resultCode">処理結果(
     ''' "ZC00001"：正常
     ''' "ZC00002"：パラメータ異常
@@ -312,15 +312,18 @@ Public Class FC002
             'コミットする
             'tran.Commit()
 
-            'AS/400更新
+
+            'AS/400更新 
             If asUpdateFlag Then
                 '入力オーダー
                 UpdateAS400Data(connection, tName, orderNo, orderStatus)
                 If outputTarget = "1" Then
-                    '親オーダー
-                    UpdateAS400Data(connection, tName, oyaOrderNo, oyaOrderStatus)
+                    '親オーダー 　
+                    '#12644対応　2023/11/24 松野　カウント不正対応
+                    UpdateAs400Data(connection, tName, oyaOrderNo, oyaOrderStatus, True)
                 End If
             End If
+
         Catch ex As Exception
 
             'If Not tran.Equals(Nothing) Then
@@ -563,26 +566,27 @@ Public Class FC002
 
             'connection.Open() 'connectionは参照渡ししているのでOpenしない
             connection.Open()
-            command.Connection = connection
-            command.CommandType = CommandType.StoredProcedure
-            command.CommandText = "usp_as_fc002_zaiko_update"
-            command.CommandTimeout = 300
+            '2023/11/08 田尻　AS400は存在しない為、一旦コメントアウト
+            'command.Connection = connection
+            'command.CommandType = CommandType.StoredProcedure
+            'command.CommandText = "usp_as_fc002_zaiko_update"
+            'command.CommandTimeout = 300
 
-            Dim param1 As New SqlParameter
-            param1.ParameterName = "@order_no"
-            param1.SqlDbType = SqlDbType.VarChar
-            param1.Direction = ParameterDirection.Input
-            param1.Value = orderNo
-            command.Parameters.Add(param1)
+            'Dim param1 As New SqlParameter
+            'param1.ParameterName = "@order_no"
+            'param1.SqlDbType = SqlDbType.VarChar
+            'param1.Direction = ParameterDirection.Input
+            'param1.Value = orderNo
+            'command.Parameters.Add(param1)
 
-            Dim param2 As New SqlParameter
-            param2.ParameterName = "@terminal_id"
-            param2.SqlDbType = SqlDbType.VarChar
-            param2.Direction = ParameterDirection.Input
-            param2.Value = tName
-            command.Parameters.Add(param2)
+            'Dim param2 As New SqlParameter
+            'param2.ParameterName = "@terminal_id"
+            'param2.SqlDbType = SqlDbType.VarChar
+            'param2.Direction = ParameterDirection.Input
+            'param2.Value = tName
+            'command.Parameters.Add(param2)
 
-            command.ExecuteNonQuery()
+            'command.ExecuteNonQuery()
         Catch ex As Exception
 
             'エラー時SQL出力
@@ -600,8 +604,6 @@ Public Class FC002
         Return resultCode
 
     End Function
-
-
 
 
     ''' <summary>
@@ -709,11 +711,13 @@ Public Class FC002
     ''' <param name="picPrintFlag">更新対象のピッキングリスト印刷フラグ</param>
     ''' <param name="koyuStoreFlag">固有ストアフラグ（AS/400の更新時に使用）</oaram>
     ''' <returns name="resultCode">処理結果</returns>
+    ''' #12644対応 2023/11/24 松野　引数の変更
     Private Function UpdateAS400Data(
                         ByRef connection As SqlConnection,
                         ByVal tName As String,
                         ByVal orderNo As String,
-                        ByVal orderStatus As String) As String
+                        ByVal orderStatus As String,
+                        Optional ByVal shoriCntFlg As Boolean = False) As String
 
         '共通処理を使用する
         Dim Lc As LogicCommon = New LogicCommon

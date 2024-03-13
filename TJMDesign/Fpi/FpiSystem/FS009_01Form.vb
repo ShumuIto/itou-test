@@ -499,6 +499,14 @@ Public Class FS009_01Form
 
                     'データ取得
                     Dim FR027Ds = Lg.CreateFR027Dataset(connection, Inputs)
+
+                    '暫定対応　QRコード取得API向き先変更※向き先を変えても表示されないため、一旦DLしてからファイルパスにて表示
+                    For Each row As DataRow In FR027Ds.Tables("FR027Dt").Rows
+                        Dim strOrdno As String
+                        strOrdno = row("sf_order_no")
+                        My.Computer.Network.DownloadFile("https://image-charts.com/chart?chs=150x150&cht=qr&chl=https://www.kitchenhouse.jp/customer/qrlogin.php?user_id=" & strOrdno, "C:\FPI\FR027temp_" & strOrdno & ".png", "", "", False, 60000, True)
+                    Next
+
                     '出力対象が0件の場合、印刷処理を止める
                     If (FR027Ds.Tables("FR027Dt").Rows.Count > 0) Then
                         'クリスタルレポートのデータソースにデータセット

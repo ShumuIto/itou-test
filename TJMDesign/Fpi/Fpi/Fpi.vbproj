@@ -15,7 +15,7 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>\\KHFPIAWS1\FPI_APP\</PublishUrl>
+    <PublishUrl>\\KHFPIAWS1\FPI_APP_dev\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Unc</InstallFrom>
     <UpdateEnabled>true</UpdateEnabled>
@@ -27,9 +27,9 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ProductName>FPI</ProductName>
     <PublisherName>TJM DESIGN</PublisherName>
-    <MinimumRequiredVersion>1.10.91.0</MinimumRequiredVersion>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.10.91.%2a</ApplicationVersion>
+    <MinimumRequiredVersion>1.9.1.0</MinimumRequiredVersion>
+    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationVersion>1.9.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -253,6 +253,8 @@
     <None Include="icon\データベースの無料アイコン2.png" />
     <None Include="Resources\工場.png" />
     <None Include="Resources\書類記入.png" />
+    <None Include="Resources\トラックのフリーアイコン2.png" />
+    <Content Include="Resources\トラックのフリーアイコン.png" />
     <Content Include="クラゲ.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
